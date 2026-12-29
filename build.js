@@ -59,11 +59,28 @@ const APPS = [
 		says: 'A Minecraft launcher built around the people who make mods: who they are, and how to support them.',
 	},
 	{
+		slug: 'pandorical',
+		name: 'Pandorical',
+		color: '#e0955c',
+		icon: '/fatlard1993/mods/pandorical.png',
+		shot: 'screenshots/server-drawn.jpg',
+		at: '50% 100%',
+		site: `${SITES}/ender-index/mod/github/fatlard1993/pandorical`,
+		says: 'One Minecraft mod to install, and a server can draw its own screens, blocks, keys and creatures through it.',
+	},
+	{
 		slug: 'home-page',
 		color: '#5a9bd8',
 		icon: 'client/favicon.svg',
 		shot: 'docs/home.png',
 		says: 'A start page for your browser: bookmarks as colored keys, and one box that searches them and the web.',
+	},
+	{
+		slug: 'vanilla-bean-components',
+		color: '#a3cc52',
+		icon: 'site/favicon.svg',
+		shot: 'docs/showcase.png',
+		says: 'Reactive UI in plain JavaScript, from buttons to a router. What every app here is built from.',
 	},
 	{
 		slug: 'web-game-framework',
@@ -137,10 +154,14 @@ const PARTS = {
 	argi: { color: '#4fb6bd', icon: 'icon.svg' },
 	log: { color: '#8fae74', icon: 'icon.svg' },
 	lldtdd: { color: '#5fc98a', icon: 'site/favicon.svg' },
+	pandorical: { name: 'Pandorical', color: '#e0955c', icon: '/fatlard1993/mods/pandorical.png' },
 };
 
 /** What is on the opening picture and nowhere among the tiles. */
-const ALSO = { 'htpc-remote': { color: '#c78be0', icon: 'client/favicon.svg' } };
+const ALSO = {
+	mods: { color: '#e0955c' },
+	'htpc-remote': { color: '#c78be0', icon: 'client/favicon.svg' },
+};
 
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
@@ -178,6 +199,9 @@ const PACKAGES = {
 
 /** Which parts a project's published package.json asks for, so the lines drawn are the ones that are there. */
 const uses = async slug => {
+	if (slug === 'mods') return ['pandorical'];
+	if (slug === 'pandorical') return [];
+
 	const { dependencies, peerDependencies, devDependencies } = await (
 		await fetch(`https://raw.githubusercontent.com/fatlard1993/${slug}/HEAD/package.json`)
 	).json();
@@ -189,8 +213,18 @@ const uses = async slug => {
 	return parts.includes('web-game-framework') ? parts.filter(part => part !== 'vanilla-bean-components') : parts;
 };
 
+/** Four of the mods, where one icon would stand. */
+const handful = async (x, y) => {
+	const images = ['big-boats', 'village-quests', 'baby-ender-dragon', 'better-trees'].map(
+		async (repo, index) =>
+			`<image href="${await embed('fatlard1993', `mods/${repo}.png`)}" x="${x - 20 + (index % 2) * 21}" y="${y - 20 + Math.floor(index / 2) * 21}" width="19" height="19"/>`,
+	);
+
+	return (await Promise.all(images)).join('');
+};
+
 /** The opening picture: the things on top, the parts beneath, and a line for every one a thing is made from. */
-const hero = async ({ width, height, title, lead, places, floor }) => {
+const hero = async ({ width, height, title, lead, places, floor }, mods) => {
 	const nodes = Object.fromEntries([
 		...[...APPS, ...GAMES].map(thing => [thing.slug, thing]),
 		...Object.entries({ ...ALSO, ...PARTS }),
@@ -218,11 +252,11 @@ const hero = async ({ width, height, title, lead, places, floor }) => {
 	);
 	const icons = await Promise.all(
 		Object.entries(places).map(async ([slug, [x, y]], index) => {
-			const { icon, name = slug } = nodes[slug];
+			const { icon, name = slug === 'mods' ? `${mods.length} mods` : slug } = nodes[slug];
 			const label = name.length > 13 ? name.split(/(?<=-)(?=[^-]+$)| (?=[^ ]+$)/) : [name];
 			const text = label.map((line, row) => `<tspan x="${x}" dy="${row * 14}">${escape(line)}</tspan>`).join('');
 
-			return `<g class="node" style="animation-delay:${(index * 0.04).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="26" fill="#15171a"/><image href="${await iconOf({ slug, icon })}" x="${x - 19}" y="${y - 19}" width="38" height="38"/><text class="name" x="${x}" y="${y + 37}">${text}</text></g>`;
+			return `<g class="node" style="animation-delay:${(index * 0.04).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="26" fill="#15171a"/>${slug === 'mods' ? await handful(x, y) : `<image href="${await iconOf({ slug, icon })}" x="${x - 19}" y="${y - 19}" width="38" height="38"/>`}<text class="name" x="${x}" y="${y + 37}">${text}</text></g>`;
 		}),
 	);
 
@@ -282,12 +316,14 @@ const wide = {
 		lldtdd: [335, 545],
 		argi: [478, 545],
 		log: [631, 545],
+		mods: [770, 420],
+		pandorical: [770, 545],
 	},
 };
 
 const narrow = {
 	width: 400,
-	height: 880,
+	height: 950,
 	title: ['Things made', 'to be used'],
 	lead: ["and the parts they're made from"],
 	floor: 'on machines set up by dotfiles',
@@ -308,13 +344,15 @@ const narrow = {
 		'sand-sorter': [152, 490],
 		humanity: [248, 490],
 		'game-night': [345, 490],
-		'vanilla-bean-components': [104, 640],
-		'web-game-framework': [297, 640],
-		hypertether: [44, 760],
-		oxject: [122, 760],
-		lldtdd: [200, 760],
-		argi: [278, 760],
-		log: [356, 760],
+		'vanilla-bean-components': [75, 640],
+		'web-game-framework': [205, 640],
+		mods: [330, 640],
+		hypertether: [55, 755],
+		oxject: [152, 755],
+		lldtdd: [248, 755],
+		pandorical: [345, 755],
+		argi: [104, 845],
+		log: [200, 845],
 	},
 };
 
@@ -437,10 +475,23 @@ const draw = async mods => {
 	}
 };
 
-await Bun.write(join(ROOT, 'img/made.svg'), await hero(wide));
-await Bun.write(join(ROOT, 'img/made-narrow.svg'), await hero(narrow));
+const known = await catalogue();
 
-const mods = await draw(await catalogue());
+await Bun.write(join(ROOT, 'img/made.svg'), await hero(wide, known));
+await Bun.write(join(ROOT, 'img/made-narrow.svg'), await hero(narrow, known));
+
+const mods = await draw(known);
+
+/** How many of the mods ask for Pandorical, by what each one's own manifest says. */
+const standing = await Promise.all(
+	mods.map(async ({ repo }) => {
+		const response = await fetch(
+			`https://raw.githubusercontent.com/fatlard1993/${repo}/HEAD/src/main/resources/fabric.mod.json`,
+		);
+
+		return response.ok && Object.keys((await response.json()).depends ?? {}).some(id => id.startsWith('pandorical'));
+	}),
+);
 
 // As many across as leaves the last row fullest, in the 846px GitHub gives the page
 const [across] = [16, 15, 14, 13].sort((a, b) => ((mods.length - 1) % b) / b - ((mods.length - 1) % a) / a);
@@ -449,13 +500,17 @@ const iconWidth = Math.floor(840 / across - 4.5);
 // A project whose site isn't up yet is linked to its source
 const homes = Object.fromEntries(
 	await Promise.all(
-		[...APPS, ...GAMES, ...[...Object.keys(PARTS), 'dotfiles', 'htpc-remote'].map(slug => ({ slug }))].map(
-			async ({ slug, site = `${SITES}/${slug}/` }) => {
-				const { ok } = await fetch(site, { method: 'HEAD' });
+		[
+			...APPS,
+			...GAMES,
+			...[...Object.keys(PARTS).filter(slug => !APPS.some(app => app.slug === slug)), 'dotfiles', 'htpc-remote'].map(
+				slug => ({ slug }),
+			),
+		].map(async ({ slug, site = `${SITES}/${slug}/` }) => {
+			const { ok } = await fetch(site, { method: 'HEAD' });
 
-				return [slug, ok ? site : `${GITHUB}/${slug}`];
-			},
-		),
+			return [slug, ok ? site : `${GITHUB}/${slug}`];
+		}),
 	),
 );
 const link = (slug, name = slug) => `[${name}](${homes[slug] ?? `${GITHUB}/${slug}`})`;
@@ -494,7 +549,7 @@ And some smaller tools: ${link('htpc-remote')}, a phone as the TV computer's tra
 
 ### ${mods.length} Minecraft mods
 
-Ships you build and sail, villages that grow, a dragon to raise, all made to be played together. Every one of these is a link.
+Ships you build and sail, villages that grow, a dragon to raise, all made to be played together. ${standing.filter(Boolean).length} of them stand on [Pandorical](${homes.pandorical}). Every one of these is a link.
 
 <p align="center">
 ${mods.map(({ repo, name }) => `<a href="${GITHUB}/${repo}"><img src="mods/${repo}.png" width="${iconWidth}" alt="${escape(name)}" title="${escape(name)}"></a>`).join('\n')}
@@ -503,7 +558,9 @@ ${mods.map(({ repo, name }) => `<a href="${GITHUB}/${repo}"><img src="mods/${rep
 );
 
 console.log(
-	`${APPS.length + GAMES.length} tiles and ${mods.length} mods, ${across} across; linked to source: ${Object.keys(homes)
+	`${APPS.length + GAMES.length} tiles and ${mods.length} mods, ${standing.filter(Boolean).length} on Pandorical, ${across} across; linked to source: ${Object.keys(
+		homes,
+	)
 		.filter(slug => homes[slug].startsWith(GITHUB))
 		.join(', ')}`,
 );
