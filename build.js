@@ -31,6 +31,7 @@ const APPS = [
 		color: '#ff9447',
 		icon: 'site/icon.svg',
 		shot: 'img/play.png',
+		credit: 'Art CC BY-NC 4.0, fatlard1993',
 		says: 'Drill the asteroid belt for SpaceCo, and retire before the void eats you. A mining game to play with others.',
 	},
 	{
