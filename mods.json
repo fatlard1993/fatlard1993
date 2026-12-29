@@ -1,0 +1,422 @@
+[
+	{
+		"repo": "amethyst-door",
+		"name": "Amethyst Door"
+	},
+	{
+		"repo": "area-rewind",
+		"name": "Area Rewind"
+	},
+	{
+		"repo": "armor-hud",
+		"name": "Armor HUD"
+	},
+	{
+		"repo": "baby-creepers",
+		"name": "Baby Creepers"
+	},
+	{
+		"repo": "baby-ender-dragon",
+		"name": "Baby Ender Dragon"
+	},
+	{
+		"repo": "baby-golems",
+		"name": "Baby Golems"
+	},
+	{
+		"repo": "baby-skeletons",
+		"name": "Baby Skeletons"
+	},
+	{
+		"repo": "bamboo-spikes",
+		"name": "Bamboo Spikes"
+	},
+	{
+		"repo": "bed-banners",
+		"name": "Bed Banners"
+	},
+	{
+		"repo": "beets-bears",
+		"name": "Beets Bears"
+	},
+	{
+		"repo": "better-companions",
+		"name": "Better Companions"
+	},
+	{
+		"repo": "better-glass",
+		"name": "Better Glass"
+	},
+	{
+		"repo": "better-ladders",
+		"name": "Better Ladders"
+	},
+	{
+		"repo": "better-trees",
+		"name": "Better Trees"
+	},
+	{
+		"repo": "better-webs",
+		"name": "Better Webs"
+	},
+	{
+		"repo": "big-boats",
+		"name": "Big Boats"
+	},
+	{
+		"repo": "block-tip",
+		"name": "Block Tip"
+	},
+	{
+		"repo": "blocked-oases",
+		"name": "Blocked Oases"
+	},
+	{
+		"repo": "bonsai-saplings",
+		"name": "Bonsai Saplings"
+	},
+	{
+		"repo": "bundle-browser",
+		"name": "Bundle Browser"
+	},
+	{
+		"repo": "chem-torches",
+		"name": "Chem Torches"
+	},
+	{
+		"repo": "chest-utils",
+		"name": "Chest Utils"
+	},
+	{
+		"repo": "cloud-kingdoms",
+		"name": "Cloud Kingdoms"
+	},
+	{
+		"repo": "cobble-band",
+		"name": "Cobble Band"
+	},
+	{
+		"repo": "cobble-jaws",
+		"name": "Cobble Jaws"
+	},
+	{
+		"repo": "conductive-copper",
+		"name": "Conductive Copper"
+	},
+	{
+		"repo": "copper-golem-workers",
+		"name": "Copper Golem Workers"
+	},
+	{
+		"repo": "copper-spigot",
+		"name": "Copper Spigot"
+	},
+	{
+		"repo": "couch-controls",
+		"name": "Couch Controls"
+	},
+	{
+		"repo": "crafter-template",
+		"name": "Crafter Template"
+	},
+	{
+		"repo": "crosshair-corsair",
+		"name": "Crosshair Corsair"
+	},
+	{
+		"repo": "dead-heads",
+		"name": "Dead Heads"
+	},
+	{
+		"repo": "dirt-slab",
+		"name": "Dirt Slab"
+	},
+	{
+		"repo": "disenchanting-lectern",
+		"name": "Disenchanting Lectern"
+	},
+	{
+		"repo": "emerald-armor",
+		"name": "Emerald Armor"
+	},
+	{
+		"repo": "emerald-tools",
+		"name": "Emerald Tools"
+	},
+	{
+		"repo": "endermen-nests",
+		"name": "Endermen Nests"
+	},
+	{
+		"repo": "fence-posts",
+		"name": "Fence Posts"
+	},
+	{
+		"repo": "festering-portal",
+		"name": "Festering Portal"
+	},
+	{
+		"repo": "fire-arrows",
+		"name": "Fire Arrows"
+	},
+	{
+		"repo": "fletch-craft",
+		"name": "Fletch Craft"
+	},
+	{
+		"repo": "follow-me",
+		"name": "Follow Me"
+	},
+	{
+		"repo": "gold-golem",
+		"name": "Gold Golem"
+	},
+	{
+		"repo": "hemp-craft",
+		"name": "Hemp Craft"
+	},
+	{
+		"repo": "herobrine",
+		"name": "Herobrine"
+	},
+	{
+		"repo": "hopper-template",
+		"name": "Hopper Template"
+	},
+	{
+		"repo": "hopper-upper",
+		"name": "Hopper Upper"
+	},
+	{
+		"repo": "illager-miners",
+		"name": "Illager Miners"
+	},
+	{
+		"repo": "knick-knacks",
+		"name": "Knick Knacks"
+	},
+	{
+		"repo": "kragle",
+		"name": "Kragle"
+	},
+	{
+		"repo": "lava-walker",
+		"name": "Lava Walker"
+	},
+	{
+		"repo": "lead-line",
+		"name": "Lead Line"
+	},
+	{
+		"repo": "learning-blocks",
+		"name": "Learning Blocks"
+	},
+	{
+		"repo": "lets-cook",
+		"name": "Let's Cook"
+	},
+	{
+		"repo": "lever-torch",
+		"name": "Lever Torch"
+	},
+	{
+		"repo": "loot-ender",
+		"name": "Loot Ender"
+	},
+	{
+		"repo": "magic-egg",
+		"name": "Magic Egg"
+	},
+	{
+		"repo": "map-plus-plus",
+		"name": "Map++"
+	},
+	{
+		"repo": "mc-paint",
+		"name": "MC Paint"
+	},
+	{
+		"repo": "minecart-mania",
+		"name": "Minecart Mania"
+	},
+	{
+		"repo": "minedew-fishing",
+		"name": "Minedew Fishing"
+	},
+	{
+		"repo": "minicraft",
+		"name": "Minicraft"
+	},
+	{
+		"repo": "mixed-bag",
+		"name": "Mixed Bag"
+	},
+	{
+		"repo": "mixed-slabs",
+		"name": "Mixed Slabs"
+	},
+	{
+		"repo": "more-leather",
+		"name": "More Leather"
+	},
+	{
+		"repo": "moredoor",
+		"name": "Moredoor"
+	},
+	{
+		"repo": "npcd",
+		"name": "NPCs"
+	},
+	{
+		"repo": "offline-skins",
+		"name": "Offline Skins"
+	},
+	{
+		"repo": "pale-staff",
+		"name": "Pale Staff"
+	},
+	{
+		"repo": "pandorical-geyser",
+		"name": "Pandorical Geyser"
+	},
+	{
+		"repo": "pandorical",
+		"name": "Pandorical"
+	},
+	{
+		"repo": "particle-emote",
+		"name": "Particle Emote"
+	},
+	{
+		"repo": "past-echos",
+		"name": "Past Echos"
+	},
+	{
+		"repo": "pillager-pirates",
+		"name": "Pillager Pirates"
+	},
+	{
+		"repo": "pinata",
+		"name": "Pinata"
+	},
+	{
+		"repo": "piston-extension",
+		"name": "Piston Extension"
+	},
+	{
+		"repo": "player-detector",
+		"name": "Player Detector"
+	},
+	{
+		"repo": "player-portals",
+		"name": "Player Portals"
+	},
+	{
+		"repo": "player-trade",
+		"name": "Player Trade"
+	},
+	{
+		"repo": "poopsmith",
+		"name": "Poopsmith"
+	},
+	{
+		"repo": "powerstrike",
+		"name": "Powerstrike"
+	},
+	{
+		"repo": "pvp-dimensions",
+		"name": "PvP Dimensions"
+	},
+	{
+		"repo": "quartz-armor",
+		"name": "Quartz Armor"
+	},
+	{
+		"repo": "quartz-tools",
+		"name": "Quartz Tools"
+	},
+	{
+		"repo": "rain-walker",
+		"name": "Rain Walker"
+	},
+	{
+		"repo": "redstone-photography",
+		"name": "Redstone Photography"
+	},
+	{
+		"repo": "server-issues",
+		"name": "Server Issues"
+	},
+	{
+		"repo": "shield-surf",
+		"name": "Shield Surf"
+	},
+	{
+		"repo": "shulker-browser",
+		"name": "Shulker Browser"
+	},
+	{
+		"repo": "smart-recipe-book",
+		"name": "Smart Recipe Book"
+	},
+	{
+		"repo": "smithing-templates",
+		"name": "Smithing Templates"
+	},
+	{
+		"repo": "spawn-lock",
+		"name": "Spawn Lock"
+	},
+	{
+		"repo": "spawner-shards",
+		"name": "Spawner Shards"
+	},
+	{
+		"repo": "stackz",
+		"name": "Stackz"
+	},
+	{
+		"repo": "stone-giants",
+		"name": "Stone Giants"
+	},
+	{
+		"repo": "tp-me-plz",
+		"name": "TP Me Plz"
+	},
+	{
+		"repo": "useful-hoe",
+		"name": "Useful Hoe"
+	},
+	{
+		"repo": "village-builder",
+		"name": "Village Builder"
+	},
+	{
+		"repo": "village-castles",
+		"name": "Village Castles"
+	},
+	{
+		"repo": "village-mail",
+		"name": "Village Mail"
+	},
+	{
+		"repo": "village-quests",
+		"name": "Village Quests"
+	},
+	{
+		"repo": "villager-tradeships",
+		"name": "Villager Tradeships"
+	},
+	{
+		"repo": "web-map",
+		"name": "Web Map"
+	},
+	{
+		"repo": "wood-floor",
+		"name": "Wood Floor"
+	},
+	{
+		"repo": "xp-crush",
+		"name": "XP Crush"
+	}
+]
