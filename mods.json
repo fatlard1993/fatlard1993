@@ -276,12 +276,12 @@
 		"name": "Pale Staff"
 	},
 	{
-		"repo": "pandorical-geyser",
-		"name": "Pandorical Geyser"
-	},
-	{
 		"repo": "pandorical",
 		"name": "Pandorical"
+	},
+	{
+		"repo": "pandorical-geyser",
+		"name": "Pandorical Geyser"
 	},
 	{
 		"repo": "particle-emote",
@@ -290,6 +290,10 @@
 	{
 		"repo": "past-echos",
 		"name": "Past Echos"
+	},
+	{
+		"repo": "phantom-drifters",
+		"name": "Phantom Drifters"
 	},
 	{
 		"repo": "pillager-pirates",
@@ -364,6 +368,10 @@
 		"name": "Smithing Templates"
 	},
 	{
+		"repo": "snow-path",
+		"name": "Snow Path"
+	},
+	{
 		"repo": "spawn-lock",
 		"name": "Spawn Lock"
 	},
@@ -378,6 +386,10 @@
 	{
 		"repo": "stone-giants",
 		"name": "Stone Giants"
+	},
+	{
+		"repo": "town-beacon",
+		"name": "Town Beacon"
 	},
 	{
 		"repo": "tp-me-plz",
@@ -408,8 +420,16 @@
 		"name": "Villager Tradeships"
 	},
 	{
+		"repo": "void-veins",
+		"name": "Void Veins"
+	},
+	{
 		"repo": "web-map",
 		"name": "Web Map"
+	},
+	{
+		"repo": "wild-dragons",
+		"name": "Wild Dragons"
 	},
 	{
 		"repo": "wood-floor",

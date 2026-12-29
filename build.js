@@ -1,4 +1,5 @@
-// Draws the pictures in img/ and writes README.md around them: `bun build.js`. Needs Chrome, and the projects cloned beside this one
+// Draws the pictures in img/ and writes README.md around them: `bun build.js`. Needs Chrome, and gh logged in.
+// A project's files are read from its clone beside this one, or from GitHub when there is none
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -10,33 +11,33 @@ const GITHUB = 'https://github.com/fatlard1993';
 const CHROME = process.env.CHROME ?? '/usr/bin/google-chrome';
 
 /** What there is to pick up and use, in the order the page shows it. */
-const THINGS = [
+const APPS = [
 	{
 		slug: 'adawable',
 		color: '#ef6fae',
-		icon: 'adawable/client/favicon.svg',
-		shot: 'adawable/docs/studio.png',
+		icon: 'client/favicon.svg',
+		shot: 'docs/studio.png',
 		says: 'A music studio in the browser, for making songs with whoever is around. Phones become microphones and drum pads.',
 	},
 	{
 		slug: 'paude',
 		color: '#6cb0ee',
-		icon: 'paude/client/favicon.svg',
-		shot: 'paude/docs/web-session.png',
+		icon: 'client/favicon.svg',
+		shot: 'docs/web-session.png',
 		says: 'Claude Code sessions you can reach from any terminal or browser, and work in together.',
 	},
 	{
 		slug: 'void-driller',
 		color: '#ff9447',
-		icon: 'void-driller/site/icon.svg',
-		shot: 'void-driller/img/play.png',
+		icon: 'site/icon.svg',
+		shot: 'img/play.png',
 		says: 'Drill the asteroid belt for SpaceCo, and retire before the void eats you. A mining game to play with others.',
 	},
 	{
 		slug: 'land-ledger',
 		color: '#86c65a',
-		icon: 'land-ledger/client/favicon.svg',
-		shot: 'land-ledger/docs/map.png',
+		icon: 'client/favicon.svg',
+		shot: 'docs/map.png',
 		credit: 'Leaflet | © OpenStreetMap contributors, © USDA FSA · NAIP',
 		says: "A farm's fields, leases, machines and stock, each kept where it is on the map. Runs on your own machine.",
 	},
@@ -44,57 +45,156 @@ const THINGS = [
 		slug: 'ender-index',
 		name: 'ender index',
 		color: '#3fd0b8',
-		icon: 'fatlard1993.github.io/icons/ender-index.svg',
-		shot: 'fatlard1993.github.io/shots/ender-index.png',
+		icon: 'client/favicon.svg',
+		shot: '/fatlard1993.github.io/shots/ender-index.png',
 		says: "Everyone's Minecraft mods, found where their source lives, each one read for what its code can reach.",
+	},
+	{
+		slug: 'ender-launcher',
+		name: 'ender',
+		color: '#e8b04b',
+		icon: 'assets/ender.svg',
+		shot: 'assets/ender-web.png',
+		site: `${SITES}/ender-index/get`,
+		says: 'A Minecraft launcher built around the people who make mods: who they are, and how to support them.',
 	},
 	{
 		slug: 'home-page',
 		color: '#5a9bd8',
-		icon: 'home-page/client/favicon.svg',
-		shot: 'home-page/docs/home.png',
+		icon: 'client/favicon.svg',
+		shot: 'docs/home.png',
 		says: 'A start page for your browser: bookmarks as colored keys, and one box that searches them and the web.',
+	},
+	{
+		slug: 'web-game-framework',
+		color: '#9a83f5',
+		icon: 'site/favicon.svg',
+		shot: 'docs/img/playing.png',
+		says: 'What the games below are built on: join from the phone in your hand, watch on the TV.',
+	},
+];
+
+/** The smaller games, for a house full of phones. */
+const GAMES = [
+	{
+		slug: 'doodle-duel',
+		color: '#f2b632',
+		shot: '/web-game-framework/docs/img/playing.png',
+		at: '50% 50%',
+		says: 'take turns drawing and guessing',
+	},
+	{
+		slug: 'mic-drop',
+		color: '#ff3d8b',
+		shot: '/fatlard1993/shots/mic-drop.png',
+		at: '50% 14%',
+		says: 'a rap battle for robots, by filling in the blanks',
+	},
+	{
+		slug: 'stick-wars',
+		color: '#c9372c',
+		shot: 'screenshot.png',
+		at: '36% 100%',
+		says: 'draw an army of stick men and watch them fight',
+	},
+	{
+		slug: 'sorcery-and-savagery',
+		name: 'sorcery & savagery',
+		color: '#6aa84f',
+		shot: 'img/play.png',
+		at: '50% 60%',
+		says: 'a medieval strategy game, built out from a campfire',
+	},
+	{
+		slug: 'sand-sorter',
+		color: '#e0b04a',
+		shot: 'screenshot.png',
+		at: '50% 30%',
+		says: 'draw lines to roll falling sand into its jar',
+	},
+	{
+		slug: 'game-night',
+		color: '#4d93d9',
+		shot: '.github/screenshot.png',
+		at: '60% 30%',
+		says: 'a library that answers "what should we play tonight?"',
+	},
+	{ slug: 'humanity', color: '#d9d9d9', says: 'fill in the blank, for a table of adults' },
+	{
+		slug: 'web-game-mother-hub',
+		name: 'mother hub',
+		color: '#8f7cf0',
+		says: "one page to run, update and share the house's games",
 	},
 ];
 
 /** What those are made from. */
 const PARTS = {
-	'web-game-framework': { color: '#9a83f5', icon: 'web-game-framework/site/favicon.svg' },
-	'vanilla-bean-components': { color: '#a3cc52', icon: 'vanilla-bean-components/site/favicon.svg' },
-	hypertether: { color: '#e2b45c' },
-	oxject: { color: '#e08a6a' },
-	lldtdd: { color: '#5fc98a', icon: 'lldtdd/site/favicon.svg' },
+	'web-game-framework': { color: '#9a83f5', icon: 'site/favicon.svg' },
+	'vanilla-bean-components': { color: '#a3cc52', icon: 'site/favicon.svg' },
+	hypertether: { color: '#e2b45c', icon: 'icon.svg' },
+	oxject: { color: '#e08a6a', icon: 'icon.svg' },
+	argi: { color: '#4fb6bd', icon: 'icon.svg' },
+	log: { color: '#8fae74', icon: 'icon.svg' },
+	lldtdd: { color: '#5fc98a', icon: 'site/favicon.svg' },
 };
+
+/** What is on the opening picture and nowhere among the tiles. */
+const ALSO = { 'htpc-remote': { color: '#c78be0', icon: 'client/favicon.svg' } };
 
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
-const embed = async path => {
-	const file = Bun.file(join(PROJECTS, path));
+/** A project's file: `path` in `slug`, or in the project a leading slash names. */
+const read = async (slug, path) => {
+	const [from, file] = path.startsWith('/') ? [path.split('/')[1], path.split('/').slice(2).join('/')] : [slug, path];
+	const local = Bun.file(join(PROJECTS, from, file));
 
-	return `data:${file.type.split(';')[0]};base64,${Buffer.from(await file.arrayBuffer()).toString('base64')}`;
+	if (await local.exists()) return { type: local.type.split(';')[0], bytes: Buffer.from(await local.arrayBuffer()) };
+
+	const response = await fetch(`https://raw.githubusercontent.com/fatlard1993/${from}/HEAD/${file}`);
+
+	if (!response.ok) throw new Error(`No ${file} in ${from}`);
+
+	return { type: Bun.file(file).type.split(';')[0], bytes: Buffer.from(await response.arrayBuffer()) };
 };
 
-/** Which parts each project's package.json asks for, so the lines drawn are the ones that are there. */
-const uses = async slug => {
-	const { dependencies, peerDependencies, devDependencies } =
-		slug === 'ender-index'
-			? { dependencies: { '@vanilla-bean/components': '' } }
-			: await Bun.file(join(PROJECTS, slug, 'package.json')).json();
-	const names = Object.keys({ ...dependencies, ...peerDependencies, ...devDependencies });
-	const packages = {
-		'@vanilla-bean/components': 'vanilla-bean-components',
-		'@vanilla-bean/web-game-framework': 'web-game-framework',
-		'@vanilla-bean/hypertether': 'hypertether',
-		'@vanilla-bean/oxject': 'oxject',
-		lldtdd: 'lldtdd',
-	};
+const embed = async (slug, path) => {
+	const { type, bytes } = await read(slug, path);
 
-	return names.flatMap(name => packages[name] ?? []);
+	return `data:${type};base64,${bytes.toString('base64')}`;
+};
+
+const iconOf = ({ slug, icon = 'client/favicon.svg' }) => embed(slug, icon);
+
+const PACKAGES = {
+	'@vanilla-bean/web-game-framework': 'web-game-framework',
+	'@vanilla-bean/components': 'vanilla-bean-components',
+	'@vanilla-bean/hypertether': 'hypertether',
+	'@vanilla-bean/oxject': 'oxject',
+	'argi-cli': 'argi',
+	log: 'log',
+	lldtdd: 'lldtdd',
+};
+
+/** Which parts a project's published package.json asks for, so the lines drawn are the ones that are there. */
+const uses = async slug => {
+	const { dependencies, peerDependencies, devDependencies } = await (
+		await fetch(`https://raw.githubusercontent.com/fatlard1993/${slug}/HEAD/package.json`)
+	).json();
+	const parts = Object.keys({ ...dependencies, ...peerDependencies, ...devDependencies }).flatMap(
+		name => PACKAGES[name] ?? [],
+	);
+
+	// What comes with the framework is reached through it
+	return parts.includes('web-game-framework') ? parts.filter(part => part !== 'vanilla-bean-components') : parts;
 };
 
 /** The opening picture: the things on top, the parts beneath, and a line for every one a thing is made from. */
 const hero = async ({ width, height, title, lead, places, floor }) => {
-	const nodes = Object.fromEntries([...THINGS.map(thing => [thing.slug, thing]), ...Object.entries(PARTS)]);
+	const nodes = Object.fromEntries([
+		...[...APPS, ...GAMES].map(thing => [thing.slug, thing]),
+		...Object.entries({ ...ALSO, ...PARTS }),
+	]);
 	const lines = [];
 
 	for (const slug of Object.keys(places)) for (const part of await uses(slug)) lines.push([slug, part]);
@@ -118,12 +218,11 @@ const hero = async ({ width, height, title, lead, places, floor }) => {
 	);
 	const icons = await Promise.all(
 		Object.entries(places).map(async ([slug, [x, y]], index) => {
-			const { icon, name = slug, color } = nodes[slug];
-			const mark = icon
-				? `<image href="${await embed(icon)}" x="${x - 19}" y="${y - 19}" width="38" height="38"/>`
-				: `<circle cx="${x}" cy="${y}" r="9" fill="${color}"/>`;
+			const { icon, name = slug } = nodes[slug];
+			const label = name.length > 13 ? name.split(/(?<=-)(?=[^-]+$)| (?=[^ ]+$)/) : [name];
+			const text = label.map((line, row) => `<tspan x="${x}" dy="${row * 14}">${escape(line)}</tspan>`).join('');
 
-			return `<g class="node" style="animation-delay:${(index * 0.05).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="${icon ? 27 : 16}" fill="#15171a"/>${mark}<text class="name" x="${x}" y="${y + (icon ? 43 : 33)}">${name}</text></g>`;
+			return `<g class="node" style="animation-delay:${(index * 0.04).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="26" fill="#15171a"/><image href="${await iconOf({ slug, icon })}" x="${x - 19}" y="${y - 19}" width="38" height="38"/><text class="name" x="${x}" y="${y + 37}">${text}</text></g>`;
 		}),
 	);
 
@@ -132,9 +231,9 @@ const hero = async ({ width, height, title, lead, places, floor }) => {
 text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .title { font-size: ${width > 600 ? 46 : 38}px; font-weight: 800; letter-spacing: -1px; fill: #f2f4f6; }
 .lead { font-size: ${width > 600 ? 17 : 15}px; fill: #a9afb5; }
-.name { font-size: 13px; font-weight: 600; fill: #dfe3e6; text-anchor: middle; paint-order: stroke; stroke: #15171a; stroke-width: 5px; stroke-linejoin: round; }
+.name { font-size: 12px; font-weight: 600; fill: #dfe3e6; text-anchor: middle; paint-order: stroke; stroke: #15171a; stroke-width: 5px; stroke-linejoin: round; }
 .floor { font-size: 13px; fill: #c9a75f; text-anchor: middle; }
-.lines path { fill: none; stroke-width: 1.6; opacity: 0.55; stroke-dasharray: 1; animation: draw 1.4s ease-out backwards; }
+.lines path { fill: none; stroke-width: 1.4; opacity: 0.45; stroke-dasharray: 1; animation: draw 1.4s ease-out backwards; }
 .node { animation: rise 0.6s ease-out backwards; }
 .sparks circle { opacity: 0; }
 @keyframes draw { from { stroke-dashoffset: 1; } }
@@ -155,66 +254,128 @@ ${icons.join('\n')}
 
 const wide = {
 	width: 846,
-	height: 540,
+	height: 660,
 	title: ['Things made to be used'],
 	lead: ["and the parts they're made from"],
 	floor: 'on machines set up by dotfiles',
 	places: {
-		adawable: [84, 180],
-		'ender-index': [220, 180],
-		'home-page': [356, 180],
-		'land-ledger': [492, 180],
-		'void-driller': [628, 180],
-		paude: [764, 180],
-		'vanilla-bean-components': [290, 318],
-		'web-game-framework': [650, 318],
-		hypertether: [170, 434],
-		oxject: [400, 434],
-		lldtdd: [650, 430],
+		adawable: [62, 165],
+		'home-page': [164, 165],
+		'land-ledger': [266, 165],
+		paude: [368, 165],
+		'ender-index': [62, 265],
+		'ender-launcher': [164, 265],
+		'htpc-remote': [266, 265],
+		'web-game-mother-hub': [368, 265],
+		'void-driller': [478, 165],
+		'sorcery-and-savagery': [580, 165],
+		'stick-wars': [682, 165],
+		'doodle-duel': [784, 165],
+		'mic-drop': [478, 265],
+		'sand-sorter': [580, 265],
+		humanity: [682, 265],
+		'game-night': [784, 265],
+		'vanilla-bean-components': [215, 420],
+		'web-game-framework': [631, 420],
+		hypertether: [95, 545],
+		oxject: [215, 545],
+		lldtdd: [335, 545],
+		argi: [478, 545],
+		log: [631, 545],
 	},
 };
 
 const narrow = {
 	width: 400,
-	height: 700,
+	height: 880,
 	title: ['Things made', 'to be used'],
 	lead: ["and the parts they're made from"],
 	floor: 'on machines set up by dotfiles',
 	places: {
-		adawable: [70, 215],
-		'ender-index': [200, 215],
-		'home-page': [330, 215],
-		'land-ledger': [70, 325],
-		'void-driller': [200, 325],
-		paude: [330, 325],
-		'vanilla-bean-components': [110, 465],
-		'web-game-framework': [300, 465],
-		hypertether: [66, 592],
-		oxject: [196, 592],
-		lldtdd: [326, 588],
+		adawable: [55, 200],
+		'home-page': [152, 200],
+		'land-ledger': [248, 200],
+		paude: [345, 200],
+		'ender-index': [55, 290],
+		'ender-launcher': [152, 290],
+		'htpc-remote': [248, 290],
+		'web-game-mother-hub': [345, 290],
+		'void-driller': [55, 390],
+		'sorcery-and-savagery': [152, 390],
+		'stick-wars': [248, 390],
+		'doodle-duel': [345, 390],
+		'mic-drop': [55, 490],
+		'sand-sorter': [152, 490],
+		humanity: [248, 490],
+		'game-night': [345, 490],
+		'vanilla-bean-components': [104, 640],
+		'web-game-framework': [297, 640],
+		hypertether: [44, 760],
+		oxject: [122, 760],
+		lldtdd: [200, 760],
+		argi: [278, 760],
+		log: [356, 760],
 	},
 };
 
-const tile = async ({
-	slug,
-	name = slug,
-	color,
-	icon,
-	shot,
-	credit,
-	says,
-}) => `<!doctype html><meta charset="utf-8"><style>
-* { box-sizing: border-box; margin: 0; }
-body { width: 414px; background: transparent; font-family: system-ui, sans-serif; }
-article { width: 414px; height: 366px; border: 1px solid #30363d; border-top: 3px solid ${color}; border-radius: 12px; overflow: hidden; background: #15171a; color: #a9afb5; }
-.shot { display: block; width: 100%; height: 246px; object-fit: cover; object-position: left top; }
-.credit { position: absolute; top: 233px; right: 1px; padding: 1px 6px; background: #ffffffd9; color: #222; font-size: 10px; }
-h2 { display: flex; align-items: center; gap: 9px; margin: 13px 16px 4px; color: #f2f4f6; font-size: 19px; }
-h2 img { width: 22px; height: 22px; }
-p { margin: 0 16px; font-size: 14.5px; line-height: 1.4; }
-</style><article><img class="shot" src="${await embed(shot)}">${credit ? `<div class="credit">${credit}</div>` : ''}<h2><img src="${await embed(icon)}">${name}</h2><p>${says}</p></article>`;
+/** A tile as a page to photograph: `small` for the games, which go four across. */
+const tile = async ({ small, ...thing }) => {
+	const { slug, name = slug, color, shot, at = 'left top', credit, says } = thing;
+	const icon = await iconOf(thing);
+	const [width, height, shotHeight] = small ? [204, 176, 128] : [414, 366, 246];
 
-const draw = async () => {
+	return `<!doctype html><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; }
+body { background: transparent; font-family: system-ui, sans-serif; }
+article { position: relative; width: ${width}px; height: ${height}px; border: 1px solid #30363d; border-top: 3px solid ${color}; border-radius: 12px; overflow: hidden; background: #15171a; color: #a9afb5; }
+.shot { display: grid; place-items: center; width: 100%; height: ${shotHeight}px; object-fit: cover; object-position: ${at}; background: radial-gradient(${color}55, #15171a 75%); }
+.shot img { width: 64px; height: 64px; }
+.credit { position: absolute; top: ${shotHeight - 16}px; right: 0; padding: 1px 6px; background: #ffffffd9; color: #222; font-size: 10px; }
+h2 { display: flex; align-items: center; gap: ${small ? 8 : 9}px; margin: ${small ? '10px 11px' : '13px 16px 4px'}; color: #f2f4f6; font-size: ${small ? 14.5 : 19}px; white-space: nowrap; }
+h2 img { width: ${small ? 20 : 22}px; height: ${small ? 20 : 22}px; }
+p { margin: 0 16px; font-size: 14.5px; line-height: 1.4; }
+</style><article>${shot ? `<img class="shot" src="${await embed(slug, shot)}">` : `<div class="shot"><img src="${icon}"></div>`}${credit ? `<div class="credit">${credit}</div>` : ''}<h2><img src="${icon}">${escape(name)}</h2>${small ? '' : `<p>${says}</p>`}</article>`;
+};
+
+const github = async path => {
+	const gh = Bun.spawn(['gh', 'api', '--paginate', path], { stdout: 'pipe', stderr: 'inherit' });
+	const text = await new Response(gh.stdout).text();
+
+	if (await gh.exited) throw new Error(`gh api ${path} failed`);
+
+	return JSON.parse(text);
+};
+
+/** mods.json and mods/, with any mod released since: a repository of one's own with a release and a mod's icon. */
+const catalogue = async () => {
+	const file = Bun.file(join(ROOT, 'mods.json'));
+	const mods = await file.json();
+	const known = new Set(mods.map(({ repo }) => repo));
+	const repos = await github('users/fatlard1993/repos?per_page=100');
+
+	for (const { name, fork, language } of repos) {
+		if (fork || language !== 'Java' || known.has(name)) continue;
+
+		const { tree } = await github(`repos/fatlard1993/${name}/git/trees/HEAD?recursive=1`);
+		const icon = tree.find(({ path }) => /^src\/main\/resources\/assets\/[^/]+\/icon\.png$/.test(path));
+
+		if (!icon || !(await github(`repos/fatlard1993/${name}/releases?per_page=1`)).length) continue;
+
+		const { bytes } = await read(name, 'src/main/resources/fabric.mod.json');
+
+		await Bun.write(join(ROOT, 'mods', `${name}.png`), (await read(name, icon.path)).bytes);
+		mods.push({ repo: name, name: JSON.parse(bytes).name });
+	}
+
+	const here = new Set(repos.map(({ name }) => name));
+	const kept = mods.filter(({ repo }) => here.has(repo)).sort((a, b) => a.repo.localeCompare(b.repo));
+
+	await Bun.write(file, `${JSON.stringify(kept, null, '\t')}\n`);
+
+	return kept;
+};
+
+const draw = async mods => {
 	const { default: puppeteer } = await import(
 		join(PROJECTS, 'adawable/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js')
 	);
@@ -223,9 +384,8 @@ const draw = async () => {
 	const page = await browser.newPage();
 
 	try {
-		await page.setViewport({ width: 414, height: 366, deviceScaleFactor: 2 });
-
-		for (const thing of THINGS) {
+		for (const thing of [...APPS, ...GAMES.map(game => ({ ...game, small: true }))]) {
+			await page.setViewport({ width: thing.small ? 204 : 414, height: thing.small ? 176 : 366, deviceScaleFactor: 2 });
 			await page.setContent(await tile(thing), { waitUntil: 'load' });
 			await page.screenshot({
 				path: join(ROOT, 'img', `${thing.slug}.webp`),
@@ -238,8 +398,7 @@ const draw = async () => {
 		// The wall runs through the colors: each icon's own, by the hue most of it is
 		await page.goto('about:blank');
 
-		const mods = await Bun.file(join(ROOT, 'mods.json')).json();
-		const pictures = await Promise.all(mods.map(({ repo }) => embed(`fatlard1993/mods/${repo}.png`)));
+		const pictures = await Promise.all(mods.map(({ repo }) => embed('fatlard1993', `mods/${repo}.png`)));
 		const hues = await page.evaluate(async sources => {
 			const context = Object.assign(document.createElement('canvas'), { width: 32, height: 32 }).getContext('2d');
 			const found = [];
@@ -281,48 +440,70 @@ const draw = async () => {
 await Bun.write(join(ROOT, 'img/made.svg'), await hero(wide));
 await Bun.write(join(ROOT, 'img/made-narrow.svg'), await hero(narrow));
 
-const mods = await draw();
+const mods = await draw(await catalogue());
+
+// As many across as leaves the last row fullest, in the 846px GitHub gives the page
+const [across] = [16, 15, 14, 13].sort((a, b) => ((mods.length - 1) % b) / b - ((mods.length - 1) % a) / a);
+const iconWidth = Math.floor(840 / across - 4.5);
 
 // A project whose site isn't up yet is linked to its source
 const homes = Object.fromEntries(
 	await Promise.all(
-		[...THINGS.map(({ slug }) => slug), ...Object.keys(PARTS), 'dotfiles'].map(async slug => {
-			const { ok } = await fetch(`${SITES}/${slug}/`, { method: 'HEAD' });
+		[...APPS, ...GAMES, ...[...Object.keys(PARTS), 'dotfiles', 'htpc-remote'].map(slug => ({ slug }))].map(
+			async ({ slug, site = `${SITES}/${slug}/` }) => {
+				const { ok } = await fetch(site, { method: 'HEAD' });
 
-			return [slug, ok ? `${SITES}/${slug}/` : `${GITHUB}/${slug}`];
-		}),
+				return [slug, ok ? site : `${GITHUB}/${slug}`];
+			},
+		),
 	),
 );
-const link = slug => `[${slug}](${homes[slug]})`;
+const link = (slug, name = slug) => `[${name}](${homes[slug] ?? `${GITHUB}/${slug}`})`;
+const tiles = (things, width) =>
+	things
+		.map(
+			({ slug, name = slug, says }) =>
+				`<a href="${homes[slug]}"><img src="img/${slug}.webp" width="${width}" alt="${escape(`${name}: ${says}`)}" title="${escape(says)}"></a>`,
+		)
+		.join('\n');
 
 await Bun.write(
 	join(ROOT, 'README.md'),
 	`<!-- Written by build.js: change it there -->
-<a href="${SITES}/"><picture><source media="(max-width: 600px)" srcset="img/made-narrow.svg"><img src="img/made.svg" width="100%" alt="Things made to be used, and the parts they're made from: ${THINGS.map(({ name, slug }) => name ?? slug).join(', ')}, with lines down to ${Object.keys(PARTS).join(', ')}"></picture></a>
+<a href="${SITES}/"><picture><source media="(max-width: 600px)" srcset="img/made-narrow.svg"><img src="img/made.svg" width="100%" alt="Things made to be used, and the parts they're made from: ${escape([...APPS, ...GAMES].map(({ name, slug }) => name ?? slug).join(', '))}, with lines down to ${Object.keys(PARTS).join(', ')}"></picture></a>
 
 <p align="center">
-${THINGS.map(({ slug, name = slug, says }) => `<a href="${homes[slug]}"><img src="img/${slug}.webp" width="414" alt="${escape(`${name}: ${says}`)}"></a>`).join('\n')}
+${tiles(APPS, 414)}
+</p>
+
+### Games for a house full of phones
+
+<p align="center">
+${tiles(GAMES, 204)}
 </p>
 
 ### The parts
 
 - ${link('vanilla-bean-components')}: reactive UI in plain JavaScript, from buttons to a router, on ${link('hypertether')} for data and ${link('oxject')} for state
-- ${link('web-game-framework')}: multiplayer games people join from the phone in their hand
 - ${link('lldtdd')}: design documents that run, so the code is checked against what they say
+- ${link('argi')}: command line arguments, every one declared before it's parsed
+- ${link('log')}: console logging with tags, levels and nothing else
 - ${link('dotfiles')}: every machine in the house, set up and kept up to date from one repo
+
+And some smaller tools: ${link('htpc-remote')}, a phone as the TV computer's trackpad and keyboard; ${link('zshcheck')}, zsh's own syntax check in VS Code; ${link('listi')}, lists of lists; ${link('slock')}, a lock screen with a picture; ${link('time-to-words')}, the time in English.
 
 ### ${mods.length} Minecraft mods
 
 Ships you build and sail, villages that grow, a dragon to raise, all made to be played together. Every one of these is a link.
 
 <p align="center">
-${mods.map(({ repo, name }) => `<a href="${GITHUB}/${repo}"><img src="mods/${repo}.png" width="50" alt="${escape(name)}" title="${escape(name)}"></a>`).join('\n')}
+${mods.map(({ repo, name }) => `<a href="${GITHUB}/${repo}"><img src="mods/${repo}.png" width="${iconWidth}" alt="${escape(name)}" title="${escape(name)}"></a>`).join('\n')}
 </p>
 `,
 );
 
 console.log(
-	`${THINGS.length} tiles and ${mods.length} mods; not up yet: ${Object.keys(homes)
+	`${APPS.length + GAMES.length} tiles and ${mods.length} mods, ${across} across; linked to source: ${Object.keys(homes)
 		.filter(slug => homes[slug].startsWith(GITHUB))
 		.join(', ')}`,
 );
