@@ -62,11 +62,10 @@ const APPS = [
 	{
 		slug: 'pandorical',
 		name: 'Pandorical',
-		color: '#e0955c',
-		icon: '/fatlard1993/mods/pandorical.png',
+		color: '#8c5ac6',
+		icon: 'site/favicon.svg',
 		shot: 'screenshots/server-drawn.jpg',
-		at: '50% 100%',
-		site: `${SITES}/ender-index/mod/github/fatlard1993/pandorical`,
+		at: '100% 100%',
 		says: 'One Minecraft mod to install, and a server can draw its own screens, blocks, keys and creatures through it.',
 	},
 	{
@@ -155,7 +154,7 @@ const PARTS = {
 	argi: { color: '#4fb6bd', icon: 'icon.svg' },
 	log: { color: '#8fae74', icon: 'icon.svg' },
 	lldtdd: { color: '#5fc98a', icon: 'site/favicon.svg' },
-	pandorical: { name: 'Pandorical', color: '#e0955c', icon: '/fatlard1993/mods/pandorical.png' },
+	pandorical: { name: 'Pandorical', color: '#8c5ac6', icon: 'site/favicon.svg' },
 };
 
 /** What is on the opening picture and nowhere among the tiles. */

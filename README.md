@@ -8,7 +8,7 @@
 <a href="https://fatlard1993.github.io/land-ledger/"><img src="img/land-ledger.webp" width="414" alt="land-ledger: A farm's fields, leases, machines and stock, each kept where it is on the map. Runs on your own machine." title="A farm's fields, leases, machines and stock, each kept where it is on the map. Runs on your own machine."></a>
 <a href="https://fatlard1993.github.io/ender-index/"><img src="img/ender-index.webp" width="414" alt="ender index: Everyone's Minecraft mods, found where their source lives, each one read for what its code can reach." title="Everyone's Minecraft mods, found where their source lives, each one read for what its code can reach."></a>
 <a href="https://fatlard1993.github.io/ender-index/get"><img src="img/ender-launcher.webp" width="414" alt="ender: A Minecraft launcher built around the people who make mods: who they are, and how to support them." title="A Minecraft launcher built around the people who make mods: who they are, and how to support them."></a>
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/pandorical"><img src="img/pandorical.webp" width="414" alt="Pandorical: One Minecraft mod to install, and a server can draw its own screens, blocks, keys and creatures through it." title="One Minecraft mod to install, and a server can draw its own screens, blocks, keys and creatures through it."></a>
+<a href="https://fatlard1993.github.io/pandorical/"><img src="img/pandorical.webp" width="414" alt="Pandorical: One Minecraft mod to install, and a server can draw its own screens, blocks, keys and creatures through it." title="One Minecraft mod to install, and a server can draw its own screens, blocks, keys and creatures through it."></a>
 <a href="https://fatlard1993.github.io/home-page/"><img src="img/home-page.webp" width="414" alt="home-page: A start page for your browser: bookmarks as colored keys, and one box that searches them and the web." title="A start page for your browser: bookmarks as colored keys, and one box that searches them and the web."></a>
 <a href="https://fatlard1993.github.io/vanilla-bean-components/"><img src="img/vanilla-bean-components.webp" width="414" alt="vanilla-bean-components: Reactive UI in plain JavaScript, from buttons to a router. What every app here is built from." title="Reactive UI in plain JavaScript, from buttons to a router. What every app here is built from."></a>
 <a href="https://fatlard1993.github.io/web-game-framework/"><img src="img/web-game-framework.webp" width="414" alt="web-game-framework: What the games below are built on: join from the phone in your hand, watch on the TV." title="What the games below are built on: join from the phone in your hand, watch on the TV."></a>
@@ -39,7 +39,7 @@ And some smaller tools: [htpc-remote](https://github.com/fatlard1993/htpc-remote
 
 ### 110 Minecraft mods
 
-Ships you build and sail, villages that grow, a dragon to raise, all made to be played together. 83 of them stand on [Pandorical](https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/pandorical). Every one of these is a link.
+Ships you build and sail, villages that grow, a dragon to raise, all made to be played together. 84 of them stand on [Pandorical](https://fatlard1993.github.io/pandorical/). Every one of these is a link.
 
 <p align="center">
 <a href="https://github.com/fatlard1993/conductive-copper"><img src="mods/conductive-copper.png" width="48" alt="Conductive Copper" title="Conductive Copper"></a>
