@@ -226,9 +226,9 @@ const uses = async slug => {
 	if (slug === 'sites') return ['vanilla-bean-components'];
 	if (slug === 'pandorical') return [];
 
-	const { dependencies, peerDependencies, devDependencies } = await (
-		await fetch(`https://raw.githubusercontent.com/fatlard1993/${slug}/HEAD/package.json`)
-	).json();
+	// From the API: raw.githubusercontent.com goes on serving the last one for minutes after a push
+	const { content } = await github(`repos/fatlard1993/${slug}/contents/package.json`);
+	const { dependencies, peerDependencies, devDependencies } = JSON.parse(Buffer.from(content, 'base64'));
 	const names = Object.keys({ ...dependencies, ...peerDependencies, ...devDependencies });
 	const unknown = names.find(name => name.startsWith('@vanilla-bean/') && !PACKAGES[name]);
 
