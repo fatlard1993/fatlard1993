@@ -200,6 +200,7 @@ const PACKAGES = {
 	'@vanilla-bean/hypertether': 'hypertether',
 	'@vanilla-bean/oxject': 'oxject',
 	'argi-cli': 'argi',
+	'@vanilla-bean/log': 'log',
 	log: 'log',
 	lldtdd: 'lldtdd',
 };
@@ -212,9 +213,12 @@ const uses = async slug => {
 	const { dependencies, peerDependencies, devDependencies } = await (
 		await fetch(`https://raw.githubusercontent.com/fatlard1993/${slug}/HEAD/package.json`)
 	).json();
-	const parts = Object.keys({ ...dependencies, ...peerDependencies, ...devDependencies }).flatMap(
-		name => PACKAGES[name] ?? [],
-	);
+	const names = Object.keys({ ...dependencies, ...peerDependencies, ...devDependencies });
+	const unknown = names.find(name => name.startsWith('@vanilla-bean/') && !PACKAGES[name]);
+
+	if (unknown) throw new Error(`${slug} uses ${unknown}, which has no part on the picture`);
+
+	const parts = [...new Set(names.flatMap(name => PACKAGES[name] ?? []))];
 
 	// What comes with the framework is reached through it
 	return parts.includes('web-game-framework') ? parts.filter(part => part !== 'vanilla-bean-components') : parts;
