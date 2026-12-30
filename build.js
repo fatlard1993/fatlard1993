@@ -175,6 +175,7 @@ const PARTS = {
 /** What is on the opening picture and nowhere among the tiles. */
 const ALSO = {
 	mods: { color: '#e0955c' },
+	sites: { color: '#a3cc52' },
 	'htpc-remote': { color: '#c78be0', icon: 'client/favicon.svg' },
 };
 
@@ -222,6 +223,7 @@ const PACKAGES = {
 /** Which parts a project's published package.json asks for, so the lines drawn are the ones that are there. */
 const uses = async slug => {
 	if (slug === 'mods') return ['pandorical'];
+	if (slug === 'sites') return ['vanilla-bean-components'];
 	if (slug === 'pandorical') return [];
 
 	const { dependencies, peerDependencies, devDependencies } = await (
@@ -248,8 +250,12 @@ const handful = async (x, y) => {
 	return (await Promise.all(images)).join('');
 };
 
+/** A page of writing under a bar, for the docs sites. */
+const page = (x, y) =>
+	`<rect x="${x - 19}" y="${y - 17}" width="38" height="34" rx="6" fill="#efe9dc"/><path d="M${x - 19} ${y - 7}v-4a6 6 0 0 1 6 -6h26a6 6 0 0 1 6 6v4z" fill="#a3cc52"/><path d="M${x - 12} ${y}h17M${x - 12} ${y + 5.5}h24M${x - 12} ${y + 11}h20" stroke="#5b564b" stroke-width="2.4" stroke-linecap="round"/>`;
+
 /** The opening picture: the things on top, the parts beneath, and a line for every one a thing is made from. */
-const hero = async ({ width, height, title, lead, places, floor }, mods) => {
+const hero = async ({ width, height, title, lead, places, floor }, mods, sites) => {
 	const nodes = Object.fromEntries([
 		...[...APPS, ...GAMES].map(thing => [thing.slug, thing]),
 		...Object.entries({ ...ALSO, ...PARTS }),
@@ -277,11 +283,12 @@ const hero = async ({ width, height, title, lead, places, floor }, mods) => {
 	);
 	const icons = await Promise.all(
 		Object.entries(places).map(async ([slug, [x, y]], index) => {
-			const { icon, name = slug === 'mods' ? `${mods.length} mods` : slug } = nodes[slug];
+			const { icon, name = { mods: `${mods.length} mods`, sites: `${sites.length} docs sites` }[slug] ?? slug } = nodes[slug];
+			const own = { mods: handful, sites: page }[slug];
 			const label = name.length > 13 ? name.split(/(?<=-)(?=[^-]+$)| (?=[^ ]+$)/) : [name];
 			const text = label.map((line, row) => `<tspan x="${x}" dy="${row * 14}">${escape(line)}</tspan>`).join('');
 
-			return `<g class="node" style="animation-delay:${(index * 0.04).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="26" fill="#15171a"/>${slug === 'mods' ? await handful(x, y) : `<image href="${await iconOf({ slug, icon })}" x="${x - 19}" y="${y - 19}" width="38" height="38"/>`}<text class="name" x="${x}" y="${y + 37}">${text}</text></g>`;
+			return `<g class="node" style="animation-delay:${(index * 0.04).toFixed(2)}s"><circle cx="${x}" cy="${y}" r="26" fill="#15171a"/>${own ? await own(x, y) : `<image href="${await iconOf({ slug, icon })}" x="${x - 19}" y="${y - 19}" width="38" height="38"/>`}<text class="name" x="${x}" y="${y + 37}">${text}</text></g>`;
 		}),
 	);
 
@@ -336,6 +343,7 @@ const wide = {
 		'sand-sorter': [604, 265],
 		humanity: [698, 265],
 		'game-night': [792, 265],
+		sites: [68, 420],
 		'vanilla-bean-components': [215, 420],
 		'web-game-framework': [631, 420],
 		hypertether: [95, 545],
@@ -373,9 +381,10 @@ const narrow = {
 		'sand-sorter': [152, 490],
 		humanity: [249, 490],
 		'game-night': [346, 490],
-		'vanilla-bean-components': [75, 640],
-		'web-game-framework': [205, 640],
-		mods: [330, 640],
+		sites: [45, 640],
+		'vanilla-bean-components': [145, 640],
+		'web-game-framework': [248, 640],
+		mods: [345, 640],
 		hypertether: [55, 755],
 		oxject: [152, 755],
 		lldtdd: [248, 755],
@@ -442,6 +451,22 @@ const catalogue = async () => {
 	return kept;
 };
 
+/** The projects whose site the library builds, by the build each one tests. */
+const docsSites = async () => {
+	const repos = await github('users/fatlard1993/repos?per_page=100');
+	const built = await Promise.all(
+		repos
+			.filter(({ has_pages }) => has_pages)
+			.map(async ({ name }) => {
+				const response = await fetch(`https://raw.githubusercontent.com/fatlard1993/${name}/HEAD/site/site.test.js`);
+
+				return response.ok && (await response.text()).includes('docsSite') && name;
+			}),
+	);
+
+	return built.filter(Boolean);
+};
+
 const draw = async mods => {
 	const { default: puppeteer } = await import(
 		join(PROJECTS, 'adawable/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js')
@@ -504,10 +529,10 @@ const draw = async mods => {
 	}
 };
 
-const known = await catalogue();
+const [known, sites] = await Promise.all([catalogue(), docsSites()]);
 
-await Bun.write(join(ROOT, 'img/made.svg'), await hero(wide, known));
-await Bun.write(join(ROOT, 'img/made-narrow.svg'), await hero(narrow, known));
+await Bun.write(join(ROOT, 'img/made.svg'), await hero(wide, known, sites));
+await Bun.write(join(ROOT, 'img/made-narrow.svg'), await hero(narrow, known, sites));
 
 const mods = await draw(known);
 
@@ -568,7 +593,7 @@ ${tiles(GAMES, 204)}
 
 ### The parts
 
-- ${link('vanilla-bean-components')}: reactive UI in plain JavaScript, from buttons to a router, on ${link('hypertether')} for data and ${link('oxject')} for state
+- ${link('vanilla-bean-components')}: reactive UI in plain JavaScript, from buttons to a router, on ${link('hypertether')} for data and ${link('oxject')} for state. ${sites.length} of the docs sites are built by it too
 - ${link('lldtdd')}: design documents that run, so the code is checked against what they say
 - ${link('argi')}: command line arguments, every one declared before it's parsed
 - ${link('log')}: console logging with tags, levels and nothing else
@@ -587,7 +612,7 @@ ${mods.map(({ repo, name }) => `<a href="${GITHUB}/${repo}"><img src="mods/${rep
 );
 
 console.log(
-	`${APPS.length + GAMES.length} tiles and ${mods.length} mods, ${standing.filter(Boolean).length} on Pandorical, ${across} across; linked to source: ${Object.keys(
+	`${APPS.length + GAMES.length} tiles and ${mods.length} mods, ${sites.length} docs sites by the library, ${standing.filter(Boolean).length} on Pandorical, ${across} across; linked to source: ${Object.keys(
 		homes,
 	)
 		.filter(slug => homes[slug].startsWith(GITHUB))

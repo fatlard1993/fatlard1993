@@ -64,6 +64,10 @@
 		"name": "Big Boats"
 	},
 	{
+		"repo": "block-cannon",
+		"name": "Block Cannon"
+	},
+	{
 		"repo": "block-tip",
 		"name": "Block Tip"
 	},

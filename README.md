@@ -31,7 +31,7 @@
 
 ### The parts
 
-- [vanilla-bean-components](https://fatlard1993.github.io/vanilla-bean-components/): reactive UI in plain JavaScript, from buttons to a router, on [hypertether](https://github.com/fatlard1993/hypertether) for data and [oxject](https://github.com/fatlard1993/oxject) for state
+- [vanilla-bean-components](https://fatlard1993.github.io/vanilla-bean-components/): reactive UI in plain JavaScript, from buttons to a router, on [hypertether](https://github.com/fatlard1993/hypertether) for data and [oxject](https://github.com/fatlard1993/oxject) for state. 9 of the docs sites are built by it too
 - [lldtdd](https://fatlard1993.github.io/lldtdd/): design documents that run, so the code is checked against what they say
 - [argi](https://github.com/fatlard1993/argi): command line arguments, every one declared before it's parsed
 - [log](https://github.com/fatlard1993/log): console logging with tags, levels and nothing else
@@ -39,9 +39,9 @@
 
 And some smaller tools: [htpc-remote](https://github.com/fatlard1993/htpc-remote), a phone as the TV computer's trackpad and keyboard; [zshcheck](https://github.com/fatlard1993/zshcheck), zsh's own syntax check in VS Code; [listi](https://github.com/fatlard1993/listi), lists of lists; [slock](https://github.com/fatlard1993/slock), a lock screen with a picture; [time-to-words](https://github.com/fatlard1993/time-to-words), the time in English.
 
-### 110 Minecraft mods
+### 111 Minecraft mods
 
-Ships you build and sail, villages that grow, a dragon to raise, all made to be played together. 84 of them stand on [Pandorical](https://fatlard1993.github.io/pandorical/). Every one of these is a link.
+Ships you build and sail, villages that grow, a dragon to raise, all made to be played together. 85 of them stand on [Pandorical](https://fatlard1993.github.io/pandorical/). Every one of these is a link.
 
 <p align="center">
 <a href="https://github.com/fatlard1993/conductive-copper"><img src="mods/conductive-copper.png" width="48" alt="Conductive Copper" title="Conductive Copper"></a>
@@ -130,6 +130,7 @@ Ships you build and sail, villages that grow, a dragon to raise, all made to be 
 <a href="https://github.com/fatlard1993/minecart-mania"><img src="mods/minecart-mania.png" width="48" alt="Minecart Mania" title="Minecart Mania"></a>
 <a href="https://github.com/fatlard1993/better-companions"><img src="mods/better-companions.png" width="48" alt="Better Companions" title="Better Companions"></a>
 <a href="https://github.com/fatlard1993/poopsmith"><img src="mods/poopsmith.png" width="48" alt="Poopsmith" title="Poopsmith"></a>
+<a href="https://github.com/fatlard1993/block-cannon"><img src="mods/block-cannon.png" width="48" alt="Block Cannon" title="Block Cannon"></a>
 <a href="https://github.com/fatlard1993/pandorical-geyser"><img src="mods/pandorical-geyser.png" width="48" alt="Pandorical Geyser" title="Pandorical Geyser"></a>
 <a href="https://github.com/fatlard1993/baby-skeletons"><img src="mods/baby-skeletons.png" width="48" alt="Baby Skeletons" title="Baby Skeletons"></a>
 <a href="https://github.com/fatlard1993/pandorical"><img src="mods/pandorical.png" width="48" alt="Pandorical" title="Pandorical"></a>
