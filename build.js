@@ -182,7 +182,9 @@ const ALSO = {
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
 const cloned = slug => {
-	const { stdout } = Bun.spawnSync(['git', '-C', join(PROJECTS, slug), 'remote', 'get-url', 'origin'], { stderr: 'ignore' });
+	const { stdout } = Bun.spawnSync(['git', '-C', join(PROJECTS, slug), 'remote', 'get-url', 'origin'], {
+		stderr: 'ignore',
+	});
 
 	return new RegExp(`[:/]fatlard1993/${RegExp.escape(slug)}(\\.git)?$`).test(stdout.toString().trim());
 };
@@ -192,7 +194,8 @@ const read = async (slug, path) => {
 	const [from, file] = path.startsWith('/') ? [path.split('/')[1], path.split('/').slice(2).join('/')] : [slug, path];
 	const local = Bun.file(join(PROJECTS, from, file));
 
-	if ((await local.exists()) && cloned(from)) return { type: local.type.split(';')[0], bytes: Buffer.from(await local.arrayBuffer()) };
+	if ((await local.exists()) && cloned(from))
+		return { type: local.type.split(';')[0], bytes: Buffer.from(await local.arrayBuffer()) };
 
 	const response = await fetch(`https://raw.githubusercontent.com/fatlard1993/${from}/HEAD/${file}`);
 
@@ -283,7 +286,8 @@ const hero = async ({ width, height, title, lead, places, floor }, mods, sites) 
 	);
 	const icons = await Promise.all(
 		Object.entries(places).map(async ([slug, [x, y]], index) => {
-			const { icon, name = { mods: `${mods.length} mods`, sites: `${sites.length} docs sites` }[slug] ?? slug } = nodes[slug];
+			const { icon, name = { mods: `${mods.length} mods`, sites: `${sites.length} docs sites` }[slug] ?? slug } =
+				nodes[slug];
 			const own = { mods: handful, sites: page }[slug];
 			const label = name.length > 13 ? name.split(/(?<=-)(?=[^-]+$)| (?=[^ ]+$)/) : [name];
 			const text = label.map((line, row) => `<tspan x="${x}" dy="${row * 14}">${escape(line)}</tspan>`).join('');
@@ -413,42 +417,98 @@ p { margin: 0 16px; font-size: 14.5px; line-height: 1.4; }
 </style><article>${shot ? `<img class="shot" src="${await embed(slug, shot)}">` : `<div class="shot"><img src="${icon}"></div>`}${credit ? `<div class="credit">${credit}</div>` : ''}<h2><img src="${icon}">${escape(name)}</h2>${small ? '' : `<p>${says}</p>`}</article>`;
 };
 
+const token = Bun.spawnSync(['gh', 'auth', 'token']).stdout.toString().trim();
+
+/** What GitHub's API answers for `path`, every page of a list. */
 const github = async path => {
-	const gh = Bun.spawn(['gh', 'api', '--paginate', path], { stdout: 'pipe', stderr: 'inherit' });
-	const text = await new Response(gh.stdout).text();
+	const response = await fetch(new URL(path, 'https://api.github.com/'), {
+		headers: { authorization: `Bearer ${token}` },
+	});
 
-	if (await gh.exited) throw new Error(`gh api ${path} failed`);
+	if (!response.ok) throw new Error(`GitHub answered ${response.status} for ${path}`);
 
-	return JSON.parse(text);
+	const answer = await response.json();
+	const next = response.headers.get('link')?.match(/<([^>]+)>; rel="next"/)?.[1];
+
+	return next ? [...answer, ...(await github(next))] : answer;
 };
 
-/** mods.json and mods/, with any mod released since: a repository of one's own with a release and a mod's icon. */
+/** What a repository holds at `sha`, as bytes: named by its contents, so never an old copy. */
+const blob = async (repo, sha) =>
+	Buffer.from((await github(`repos/fatlard1993/${repo}/git/blobs/${sha}`)).content, 'base64');
+
+/** Every one of `things` through `work`, eight at a time. */
+const eachOf = async (things, work) => {
+	const waiting = [...things.entries()];
+	const done = [];
+	const worker = async () => {
+		while (waiting.length) {
+			const [index, thing] = waiting.shift();
+
+			done[index] = await work(thing);
+		}
+	};
+
+	await Promise.all(Array.from({ length: 8 }, worker));
+
+	return done;
+};
+
+/** Writes an icon where the one kept there is another. */
+const keepIcon = async (path, sha, repo) => {
+	const file = Bun.file(path);
+	const kept = (await file.exists()) && Buffer.from(await file.arrayBuffer());
+
+	if (kept && new Bun.CryptoHasher('sha1').update(`blob ${kept.length}\0`).update(kept).digest('hex') === sha) return;
+
+	await Bun.write(path, await blob(repo, sha));
+	console.log(`${kept ? 'New icon' : 'Icon'}: ${path}`);
+};
+
+/**
+ * mods.json and mods/ as the mods are now, with any released since: a repository of one's own with a release and a mod's
+ * icon. The front page keeps some of the same icons, so its clone beside this one is brought up to date too.
+ */
 const catalogue = async () => {
 	const file = Bun.file(join(ROOT, 'mods.json'));
-	const mods = await file.json();
-	const known = new Set(mods.map(({ repo }) => repo));
+	const known = new Map((await file.json()).map(mod => [mod.repo, mod]));
 	const repos = await github('users/fatlard1993/repos?per_page=100');
+	const found = await eachOf(
+		repos.filter(({ name, fork, language }) => known.has(name) || (!fork && language === 'Java')),
+		async ({ name: repo }) => {
+			const { tree } = await github(`repos/fatlard1993/${repo}/git/trees/HEAD?recursive=1`);
+			const at = pattern => tree.find(({ path }) => pattern.test(path));
+			const icon = at(/^src\/(main|client)\/resources\/assets\/[^/]+\/icon\.png$/);
+			const manifest = at(/^src\/(main|client)\/resources\/fabric\.mod\.json$/);
 
-	for (const { name, fork, language } of repos) {
-		if (fork || language !== 'Java' || known.has(name)) continue;
+			if (!icon || !manifest) {
+				if (known.has(repo)) throw new Error(`${repo} no longer has a mod's icon and manifest`);
 
-		const { tree } = await github(`repos/fatlard1993/${name}/git/trees/HEAD?recursive=1`);
-		const icon = tree.find(({ path }) => /^src\/main\/resources\/assets\/[^/]+\/icon\.png$/.test(path));
+				return;
+			}
+			if (!known.has(repo) && !(await github(`repos/fatlard1993/${repo}/releases?per_page=1`)).length) return;
 
-		if (!icon || !(await github(`repos/fatlard1993/${name}/releases?per_page=1`)).length) continue;
+			const { name, depends = {} } = JSON.parse(await blob(repo, manifest.sha));
+			const onFrontPage = join(PROJECTS, 'fatlard1993.github.io/mods', `${repo}.png`);
 
-		const { bytes } = await read(name, 'src/main/resources/fabric.mod.json');
+			await keepIcon(join(ROOT, 'mods', `${repo}.png`), icon.sha, repo);
+			if (await Bun.file(onFrontPage).exists()) await keepIcon(onFrontPage, icon.sha, repo);
 
-		await Bun.write(join(ROOT, 'mods', `${name}.png`), (await read(name, icon.path)).bytes);
-		mods.push({ repo: name, name: JSON.parse(bytes).name });
-	}
+			return { repo, name, onPandorical: Object.keys(depends).some(id => id.startsWith('pandorical')) };
+		},
+	);
+	const mods = found.filter(Boolean).sort((a, b) => a.repo.localeCompare(b.repo));
 
-	const here = new Set(repos.map(({ name }) => name));
-	const kept = mods.filter(({ repo }) => here.has(repo)).sort((a, b) => a.repo.localeCompare(b.repo));
+	await Bun.write(
+		file,
+		`${JSON.stringify(
+			mods.map(({ repo, name }) => ({ repo, name })),
+			null,
+			'\t',
+		)}\n`,
+	);
 
-	await Bun.write(file, `${JSON.stringify(kept, null, '\t')}\n`);
-
-	return kept;
+	return mods;
 };
 
 /** The projects whose site the library builds, by the build each one tests. */
@@ -536,16 +596,7 @@ await Bun.write(join(ROOT, 'img/made-narrow.svg'), await hero(narrow, known, sit
 
 const mods = await draw(known);
 
-/** How many of the mods ask for Pandorical, by what each one's own manifest says. */
-const standing = await Promise.all(
-	mods.map(async ({ repo }) => {
-		const response = await fetch(
-			`https://raw.githubusercontent.com/fatlard1993/${repo}/HEAD/src/main/resources/fabric.mod.json`,
-		);
-
-		return response.ok && Object.keys((await response.json()).depends ?? {}).some(id => id.startsWith('pandorical'));
-	}),
-);
+const standing = mods.filter(({ onPandorical }) => onPandorical).length;
 
 // As many across as leaves the last row fullest, in the 846px GitHub gives the page
 const [across] = [16, 15, 14, 13].sort((a, b) => ((mods.length - 1) % b) / b - ((mods.length - 1) % a) / a);
@@ -603,7 +654,7 @@ And some smaller tools: ${link('htpc-remote')}, a phone as the TV computer's tra
 
 ### ${mods.length} Minecraft mods
 
-Ships you build and sail, villages that grow, a dragon to raise, all made to be played together. ${standing.filter(Boolean).length} of them stand on [Pandorical](${homes.pandorical}). Every one of these is a link.
+Ships you build and sail, villages that grow, a dragon to raise, all made to be played together. ${standing} of them stand on [Pandorical](${homes.pandorical}). Every one of these is a link.
 
 <p align="center">
 ${mods.map(({ repo, name }) => `<a href="${GITHUB}/${repo}"><img src="mods/${repo}.png" width="${iconWidth}" alt="${escape(name)}" title="${escape(name)}"></a>`).join('\n')}
@@ -612,7 +663,7 @@ ${mods.map(({ repo, name }) => `<a href="${GITHUB}/${repo}"><img src="mods/${rep
 );
 
 console.log(
-	`${APPS.length + GAMES.length} tiles and ${mods.length} mods, ${sites.length} docs sites by the library, ${standing.filter(Boolean).length} on Pandorical, ${across} across; linked to source: ${Object.keys(
+	`${APPS.length + GAMES.length} tiles and ${mods.length} mods, ${sites.length} docs sites by the library, ${standing} on Pandorical, ${across} across; linked to source: ${Object.keys(
 		homes,
 	)
 		.filter(slug => homes[slug].startsWith(GITHUB))

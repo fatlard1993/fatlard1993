@@ -31,7 +31,7 @@
 
 ### The parts
 
-- [vanilla-bean-components](https://fatlard1993.github.io/vanilla-bean-components/): reactive UI in plain JavaScript, from buttons to a router, on [hypertether](https://github.com/fatlard1993/hypertether) for data and [oxject](https://github.com/fatlard1993/oxject) for state. 9 of the docs sites are built by it too
+- [vanilla-bean-components](https://fatlard1993.github.io/vanilla-bean-components/): reactive UI in plain JavaScript, from buttons to a router, on [hypertether](https://github.com/fatlard1993/hypertether) for data and [oxject](https://github.com/fatlard1993/oxject) for state. 10 of the docs sites are built by it too
 - [lldtdd](https://fatlard1993.github.io/lldtdd/): design documents that run, so the code is checked against what they say
 - [argi](https://github.com/fatlard1993/argi): command line arguments, every one declared before it's parsed
 - [log](https://github.com/fatlard1993/log): console logging with tags, levels and nothing else
@@ -65,14 +65,16 @@ Ships you build and sail, villages that grow, a dragon to raise, all made to be 
 <a href="https://github.com/fatlard1993/better-webs"><img src="mods/better-webs.png" width="48" alt="Better Webs" title="Better Webs"></a>
 <a href="https://github.com/fatlard1993/moredoor"><img src="mods/moredoor.png" width="48" alt="Moredoor" title="Moredoor"></a>
 <a href="https://github.com/fatlard1993/lets-cook"><img src="mods/lets-cook.png" width="48" alt="Let's Cook" title="Let's Cook"></a>
+<a href="https://github.com/fatlard1993/copper-golem-workers"><img src="mods/copper-golem-workers.png" width="48" alt="Copper Golem Workers" title="Copper Golem Workers"></a>
 <a href="https://github.com/fatlard1993/learning-blocks"><img src="mods/learning-blocks.png" width="48" alt="Learning Blocks" title="Learning Blocks"></a>
+<a href="https://github.com/fatlard1993/village-castles"><img src="mods/village-castles.png" width="48" alt="Village Castles" title="Village Castles"></a>
 <a href="https://github.com/fatlard1993/server-issues"><img src="mods/server-issues.png" width="48" alt="Server Issues" title="Server Issues"></a>
 <a href="https://github.com/fatlard1993/mixed-slabs"><img src="mods/mixed-slabs.png" width="48" alt="Mixed Slabs" title="Mixed Slabs"></a>
 <a href="https://github.com/fatlard1993/bundle-browser"><img src="mods/bundle-browser.png" width="48" alt="Bundle Browser" title="Bundle Browser"></a>
 <a href="https://github.com/fatlard1993/powerstrike"><img src="mods/powerstrike.png" width="48" alt="Powerstrike" title="Powerstrike"></a>
+<a href="https://github.com/fatlard1993/pale-staff"><img src="mods/pale-staff.png" width="48" alt="Pale Staff" title="Pale Staff"></a>
 <a href="https://github.com/fatlard1993/illager-miners"><img src="mods/illager-miners.png" width="48" alt="Illager Miners" title="Illager Miners"></a>
 <a href="https://github.com/fatlard1993/bamboo-spikes"><img src="mods/bamboo-spikes.png" width="48" alt="Bamboo Spikes" title="Bamboo Spikes"></a>
-<a href="https://github.com/fatlard1993/pale-staff"><img src="mods/pale-staff.png" width="48" alt="Pale Staff" title="Pale Staff"></a>
 <a href="https://github.com/fatlard1993/chem-torches"><img src="mods/chem-torches.png" width="48" alt="Chem Torches" title="Chem Torches"></a>
 <a href="https://github.com/fatlard1993/gold-golem"><img src="mods/gold-golem.png" width="48" alt="Gold Golem" title="Gold Golem"></a>
 <a href="https://github.com/fatlard1993/fence-posts"><img src="mods/fence-posts.png" width="48" alt="Fence Posts" title="Fence Posts"></a>
@@ -107,15 +109,14 @@ Ships you build and sail, villages that grow, a dragon to raise, all made to be 
 <a href="https://github.com/fatlard1993/pvp-dimensions"><img src="mods/pvp-dimensions.png" width="48" alt="PvP Dimensions" title="PvP Dimensions"></a>
 <a href="https://github.com/fatlard1993/better-ladders"><img src="mods/better-ladders.png" width="48" alt="Better Ladders" title="Better Ladders"></a>
 <a href="https://github.com/fatlard1993/crosshair-corsair"><img src="mods/crosshair-corsair.png" width="48" alt="Crosshair Corsair" title="Crosshair Corsair"></a>
-<a href="https://github.com/fatlard1993/village-castles"><img src="mods/village-castles.png" width="48" alt="Village Castles" title="Village Castles"></a>
 <a href="https://github.com/fatlard1993/knick-knacks"><img src="mods/knick-knacks.png" width="48" alt="Knick Knacks" title="Knick Knacks"></a>
 <a href="https://github.com/fatlard1993/spawn-lock"><img src="mods/spawn-lock.png" width="48" alt="Spawn Lock" title="Spawn Lock"></a>
 <a href="https://github.com/fatlard1993/village-mail"><img src="mods/village-mail.png" width="48" alt="Village Mail" title="Village Mail"></a>
 <a href="https://github.com/fatlard1993/player-portals"><img src="mods/player-portals.png" width="48" alt="Player Portals" title="Player Portals"></a>
 <a href="https://github.com/fatlard1993/player-trade"><img src="mods/player-trade.png" width="48" alt="Player Trade" title="Player Trade"></a>
+<a href="https://github.com/fatlard1993/village-quests"><img src="mods/village-quests.png" width="48" alt="Village Quests" title="Village Quests"></a>
 <a href="https://github.com/fatlard1993/loot-ender"><img src="mods/loot-ender.png" width="48" alt="Loot Ender" title="Loot Ender"></a>
 <a href="https://github.com/fatlard1993/snow-path"><img src="mods/snow-path.png" width="48" alt="Snow Path" title="Snow Path"></a>
-<a href="https://github.com/fatlard1993/big-boats"><img src="mods/big-boats.png" width="48" alt="Big Boats" title="Big Boats"></a>
 <a href="https://github.com/fatlard1993/shield-surf"><img src="mods/shield-surf.png" width="48" alt="Shield Surf" title="Shield Surf"></a>
 <a href="https://github.com/fatlard1993/stone-giants"><img src="mods/stone-giants.png" width="48" alt="Stone Giants" title="Stone Giants"></a>
 <a href="https://github.com/fatlard1993/block-tip"><img src="mods/block-tip.png" width="48" alt="Block Tip" title="Block Tip"></a>
@@ -123,9 +124,9 @@ Ships you build and sail, villages that grow, a dragon to raise, all made to be 
 <a href="https://github.com/fatlard1993/lead-line"><img src="mods/lead-line.png" width="48" alt="Lead Line" title="Lead Line"></a>
 <a href="https://github.com/fatlard1993/cloud-kingdoms"><img src="mods/cloud-kingdoms.png" width="48" alt="Cloud Kingdoms" title="Cloud Kingdoms"></a>
 <a href="https://github.com/fatlard1993/cobble-jaws"><img src="mods/cobble-jaws.png" width="48" alt="Cobble Jaws" title="Cobble Jaws"></a>
+<a href="https://github.com/fatlard1993/big-boats"><img src="mods/big-boats.png" width="48" alt="Big Boats" title="Big Boats"></a>
 <a href="https://github.com/fatlard1993/hopper-upper"><img src="mods/hopper-upper.png" width="48" alt="Hopper Upper" title="Hopper Upper"></a>
 <a href="https://github.com/fatlard1993/baby-golems"><img src="mods/baby-golems.png" width="48" alt="Baby Golems" title="Baby Golems"></a>
-<a href="https://github.com/fatlard1993/village-quests"><img src="mods/village-quests.png" width="48" alt="Village Quests" title="Village Quests"></a>
 <a href="https://github.com/fatlard1993/particle-emote"><img src="mods/particle-emote.png" width="48" alt="Particle Emote" title="Particle Emote"></a>
 <a href="https://github.com/fatlard1993/minecart-mania"><img src="mods/minecart-mania.png" width="48" alt="Minecart Mania" title="Minecart Mania"></a>
 <a href="https://github.com/fatlard1993/better-companions"><img src="mods/better-companions.png" width="48" alt="Better Companions" title="Better Companions"></a>
@@ -143,7 +144,6 @@ Ships you build and sail, villages that grow, a dragon to raise, all made to be 
 <a href="https://github.com/fatlard1993/amethyst-door"><img src="mods/amethyst-door.png" width="48" alt="Amethyst Door" title="Amethyst Door"></a>
 <a href="https://github.com/fatlard1993/shulker-browser"><img src="mods/shulker-browser.png" width="48" alt="Shulker Browser" title="Shulker Browser"></a>
 <a href="https://github.com/fatlard1993/spawner-shards"><img src="mods/spawner-shards.png" width="48" alt="Spawner Shards" title="Spawner Shards"></a>
-<a href="https://github.com/fatlard1993/copper-golem-workers"><img src="mods/copper-golem-workers.png" width="48" alt="Copper Golem Workers" title="Copper Golem Workers"></a>
 <a href="https://github.com/fatlard1993/kragle"><img src="mods/kragle.png" width="48" alt="Kragle" title="Kragle"></a>
 <a href="https://github.com/fatlard1993/disenchanting-lectern"><img src="mods/disenchanting-lectern.png" width="48" alt="Disenchanting Lectern" title="Disenchanting Lectern"></a>
 <a href="https://github.com/fatlard1993/wild-dragons"><img src="mods/wild-dragons.png" width="48" alt="Wild Dragons" title="Wild Dragons"></a>
