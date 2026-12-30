@@ -1,5 +1,5 @@
 <!-- Written by build.js: change it there -->
-<a href="https://fatlard1993.github.io/"><picture><source media="(max-width: 600px)" srcset="img/made-narrow.svg"><img src="img/made.svg" width="100%" alt="Things made to be used, and the parts they're made from: adawable, paude, void-driller, land-ledger, ender index, ender, Pandorical, home-page, pain-map, budget-visualizer, vanilla-bean-components, web-game-framework, doodle-duel, mic-drop, stick-wars, sorcery &amp; savagery, sand-sorter, game-night, humanity, mother hub, with lines down to web-game-framework, vanilla-bean-components, hypertether, oxject, argi, log, lldtdd, pandorical"></picture></a>
+<a href="https://fatlard1993.github.io/"><picture><source media="(max-width: 600px)" srcset="img/made-narrow.svg"><img src="img/made.svg" width="100%" alt="Things made to be used, and the parts they're made from: adawable, paude, void-driller, land-ledger, ender index, ender, Pandorical, home-page, pain-map, budget-visualizer, game-night, mother hub, vanilla-bean-components, web-game-framework, doodle-duel, mic-drop, stick-wars, sorcery &amp; savagery, sand-sorter, humanity, with lines down to web-game-framework, vanilla-bean-components, hypertether, oxject, argi, log, lldtdd, pandorical"></picture></a>
 
 <p align="center">
 <a href="https://fatlard1993.github.io/adawable/"><img src="img/adawable.webp" width="414" alt="adawable: A music studio in the browser, for making songs with whoever is around. Phones become microphones and drum pads." title="A music studio in the browser, for making songs with whoever is around. Phones become microphones and drum pads."></a>
@@ -12,6 +12,8 @@
 <a href="https://fatlard1993.github.io/home-page/"><img src="img/home-page.webp" width="414" alt="home-page: A start page for your browser: bookmarks as colored keys, and one box that searches them and the web." title="A start page for your browser: bookmarks as colored keys, and one box that searches them and the web."></a>
 <a href="https://fatlard1993.github.io/pain-map/"><img src="img/pain-map.webp" width="414" alt="pain-map: Map what hurts, weigh what would help, and see what to do first. For a house, a job or a budget." title="Map what hurts, weigh what would help, and see what to do first. For a house, a job or a budget."></a>
 <a href="https://github.com/fatlard1993/budget-visualizer"><img src="img/budget-visualizer.webp" width="414" alt="budget-visualizer: A household's money, years of it in one place, and where a plan leads. Made for my own, shared as it is." title="A household's money, years of it in one place, and where a plan leads. Made for my own, shared as it is."></a>
+<a href="https://github.com/fatlard1993/game-night"><img src="img/game-night.webp" width="414" alt="game-night: A library of games, from cards to consoles, that answers &quot;what should we play tonight?&quot;" title="A library of games, from cards to consoles, that answers &quot;what should we play tonight?&quot;"></a>
+<a href="https://github.com/fatlard1993/web-game-mother-hub"><img src="img/web-game-mother-hub.webp" width="414" alt="mother hub: One page for the house's web games: what's running, who's playing, and a switch for each." title="One page for the house's web games: what's running, who's playing, and a switch for each."></a>
 <a href="https://fatlard1993.github.io/vanilla-bean-components/"><img src="img/vanilla-bean-components.webp" width="414" alt="vanilla-bean-components: Reactive UI in plain JavaScript, from buttons to a router. What every app here is built from." title="Reactive UI in plain JavaScript, from buttons to a router. What every app here is built from."></a>
 <a href="https://fatlard1993.github.io/web-game-framework/"><img src="img/web-game-framework.webp" width="414" alt="web-game-framework: What the games below are built on: join from the phone in your hand, watch on the TV." title="What the games below are built on: join from the phone in your hand, watch on the TV."></a>
 </p>
@@ -19,19 +21,17 @@
 ### Games for a house full of phones
 
 <p align="center">
-<a href="https://github.com/fatlard1993/doodle-duel"><img src="img/doodle-duel.webp" width="204" alt="doodle-duel: take turns drawing and guessing" title="take turns drawing and guessing"></a>
-<a href="https://github.com/fatlard1993/mic-drop"><img src="img/mic-drop.webp" width="204" alt="mic-drop: a rap battle for robots, by filling in the blanks" title="a rap battle for robots, by filling in the blanks"></a>
-<a href="https://github.com/fatlard1993/stick-wars"><img src="img/stick-wars.webp" width="204" alt="stick-wars: draw an army of stick men and watch them fight" title="draw an army of stick men and watch them fight"></a>
-<a href="https://github.com/fatlard1993/sorcery-and-savagery"><img src="img/sorcery-and-savagery.webp" width="204" alt="sorcery &amp; savagery: a medieval strategy game, built out from a campfire" title="a medieval strategy game, built out from a campfire"></a>
-<a href="https://github.com/fatlard1993/sand-sorter"><img src="img/sand-sorter.webp" width="204" alt="sand-sorter: draw lines to roll falling sand into its jar" title="draw lines to roll falling sand into its jar"></a>
-<a href="https://github.com/fatlard1993/game-night"><img src="img/game-night.webp" width="204" alt="game-night: a library that answers &quot;what should we play tonight?&quot;" title="a library that answers &quot;what should we play tonight?&quot;"></a>
-<a href="https://github.com/fatlard1993/humanity"><img src="img/humanity.webp" width="204" alt="humanity: fill in the blank, for a table of adults" title="fill in the blank, for a table of adults"></a>
-<a href="https://github.com/fatlard1993/web-game-mother-hub"><img src="img/web-game-mother-hub.webp" width="204" alt="mother hub: one page to run, update and share the house's games" title="one page to run, update and share the house's games"></a>
+<a href="https://github.com/fatlard1993/doodle-duel"><img src="img/doodle-duel.webp" width="272" alt="doodle-duel: take turns drawing and guessing" title="take turns drawing and guessing"></a>
+<a href="https://github.com/fatlard1993/mic-drop"><img src="img/mic-drop.webp" width="272" alt="mic-drop: a rap battle for robots, by filling in the blanks" title="a rap battle for robots, by filling in the blanks"></a>
+<a href="https://github.com/fatlard1993/stick-wars"><img src="img/stick-wars.webp" width="272" alt="stick-wars: draw an army of stick men and watch them fight" title="draw an army of stick men and watch them fight"></a>
+<a href="https://github.com/fatlard1993/sorcery-and-savagery"><img src="img/sorcery-and-savagery.webp" width="272" alt="sorcery &amp; savagery: a medieval strategy game, built out from a campfire" title="a medieval strategy game, built out from a campfire"></a>
+<a href="https://github.com/fatlard1993/sand-sorter"><img src="img/sand-sorter.webp" width="272" alt="sand-sorter: draw lines to roll falling sand into its jar" title="draw lines to roll falling sand into its jar"></a>
+<a href="https://github.com/fatlard1993/humanity"><img src="img/humanity.webp" width="272" alt="humanity: fill in the blank, for a table of adults" title="fill in the blank, for a table of adults"></a>
 </p>
 
 ### The parts
 
-- [vanilla-bean-components](https://fatlard1993.github.io/vanilla-bean-components/): reactive UI in plain JavaScript, from buttons to a router, on [hypertether](https://github.com/fatlard1993/hypertether) for data and [oxject](https://github.com/fatlard1993/oxject) for state. 11 of the docs sites are built by it too
+- [vanilla-bean-components](https://fatlard1993.github.io/vanilla-bean-components/): reactive UI in plain JavaScript, from buttons to a router, on [hypertether](https://github.com/fatlard1993/hypertether) for data and [oxject](https://github.com/fatlard1993/oxject) for state. 12 of the docs sites are built by it too
 - [lldtdd](https://fatlard1993.github.io/lldtdd/): design documents that run, so the code is checked against what they say
 - [argi](https://github.com/fatlard1993/argi): command line arguments, every one declared before it's parsed
 - [log](https://github.com/fatlard1993/log): console logging with tags, levels and nothing else
