@@ -92,9 +92,10 @@ const APPS = [
 	},
 	{
 		slug: 'game-night',
-		color: '#4d93d9',
+		color: '#9a5fd0',
 		icon: 'client/favicon.svg',
-		shot: '.github/screenshot.png',
+		shot: 'img/screenshot.png',
+		credit: 'Covers from Wikimedia Commons, credited in its docs',
 		says: 'A library of games, from cards to consoles, that answers "what should we play tonight?"',
 	},
 	{
