@@ -1,5 +1,6 @@
 // Draws the pictures in img/ and writes README.md around them: `bun build.js`. Needs Chrome, and gh logged in.
-// A project's files are read from its clone beside this one, or from GitHub when there is none
+// A project's files are read from its clone beside this one, or from GitHub when there is none. A folder with a project's
+// name that isn't a clone of it is passed over: it may hold what was never published
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -165,12 +166,18 @@ const ALSO = {
 
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
+const cloned = slug => {
+	const { stdout } = Bun.spawnSync(['git', '-C', join(PROJECTS, slug), 'remote', 'get-url', 'origin'], { stderr: 'ignore' });
+
+	return new RegExp(`[:/]fatlard1993/${RegExp.escape(slug)}(\\.git)?$`).test(stdout.toString().trim());
+};
+
 /** A project's file: `path` in `slug`, or in the project a leading slash names. */
 const read = async (slug, path) => {
 	const [from, file] = path.startsWith('/') ? [path.split('/')[1], path.split('/').slice(2).join('/')] : [slug, path];
 	const local = Bun.file(join(PROJECTS, from, file));
 
-	if (await local.exists()) return { type: local.type.split(';')[0], bytes: Buffer.from(await local.arrayBuffer()) };
+	if ((await local.exists()) && cloned(from)) return { type: local.type.split(';')[0], bytes: Buffer.from(await local.arrayBuffer()) };
 
 	const response = await fetch(`https://raw.githubusercontent.com/fatlard1993/${from}/HEAD/${file}`);
 
