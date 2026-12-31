@@ -12,7 +12,7 @@
 <a href="https://fatlard1993.github.io/home-page/"><img src="img/home-page.webp" width="414" alt="home-page: A start page for your browser: bookmarks as colored keys, and one box that searches them and the web." title="A start page for your browser: bookmarks as colored keys, and one box that searches them and the web."></a>
 <a href="https://fatlard1993.github.io/pain-map/"><img src="img/pain-map.webp" width="414" alt="pain-map: Map what hurts, weigh what would help, and see what to do first. For a house, a job or a budget." title="Map what hurts, weigh what would help, and see what to do first. For a house, a job or a budget."></a>
 <a href="https://github.com/fatlard1993/budget-visualizer"><img src="img/budget-visualizer.webp" width="414" alt="budget-visualizer: A household's money, years of it in one place, and where a plan leads. Made for my own, shared as it is." title="A household's money, years of it in one place, and where a plan leads. Made for my own, shared as it is."></a>
-<a href="https://github.com/fatlard1993/game-night"><img src="img/game-night.webp" width="414" alt="game-night: A library of games, from cards to consoles, that answers &quot;what should we play tonight?&quot;" title="A library of games, from cards to consoles, that answers &quot;what should we play tonight?&quot;"></a>
+<a href="https://fatlard1993.github.io/game-night/"><img src="img/game-night.webp" width="414" alt="game-night: A library of games, from cards to consoles, that answers &quot;what should we play tonight?&quot;" title="A library of games, from cards to consoles, that answers &quot;what should we play tonight?&quot;"></a>
 <a href="https://fatlard1993.github.io/web-game-mother-hub/"><img src="img/web-game-mother-hub.webp" width="414" alt="mother hub: One page for the house's web games: what's running, who's playing, and a switch for each." title="One page for the house's web games: what's running, who's playing, and a switch for each."></a>
 <a href="https://fatlard1993.github.io/vanilla-bean-components/"><img src="img/vanilla-bean-components.webp" width="414" alt="vanilla-bean-components: Reactive UI in plain JavaScript, from buttons to a router. What every app here is built from." title="Reactive UI in plain JavaScript, from buttons to a router. What every app here is built from."></a>
 <a href="https://fatlard1993.github.io/web-game-framework/"><img src="img/web-game-framework.webp" width="414" alt="web-game-framework: What the games below are built on: join from the phone in your hand, watch on the TV." title="What the games below are built on: join from the phone in your hand, watch on the TV."></a>
@@ -31,7 +31,7 @@
 
 ### The parts
 
-- [vanilla-bean-components](https://fatlard1993.github.io/vanilla-bean-components/): reactive UI in plain JavaScript, from buttons to a router, on [hypertether](https://github.com/fatlard1993/hypertether) for data and [oxject](https://github.com/fatlard1993/oxject) for state. 13 of the docs sites are built by it too
+- [vanilla-bean-components](https://fatlard1993.github.io/vanilla-bean-components/): reactive UI in plain JavaScript, from buttons to a router, on [hypertether](https://github.com/fatlard1993/hypertether) for data and [oxject](https://github.com/fatlard1993/oxject) for state. 14 of the docs sites are built by it too
 - [lldtdd](https://fatlard1993.github.io/lldtdd/): design documents that run, so the code is checked against what they say
 - [argi](https://github.com/fatlard1993/argi): command line arguments, every one declared before it's parsed
 - [log](https://github.com/fatlard1993/log): console logging with tags, levels and nothing else
@@ -39,9 +39,9 @@
 
 And some smaller tools: [htpc-remote](https://github.com/fatlard1993/htpc-remote), a phone as the TV computer's trackpad and keyboard; [zshcheck](https://github.com/fatlard1993/zshcheck), zsh's own syntax check in VS Code; [listi](https://github.com/fatlard1993/listi), lists of lists; [slock](https://github.com/fatlard1993/slock), a lock screen with a picture; [time-to-words](https://github.com/fatlard1993/time-to-words), the time in English.
 
-### 111 Minecraft mods
+### 112 Minecraft mods
 
-Ships you build and sail, villages that grow, a dragon to raise, all made to be played together. 85 of them stand on [Pandorical](https://fatlard1993.github.io/pandorical/). Every one of these is a link.
+Ships you build and sail, villages that grow, a dragon to raise, all made to be played together. 86 of them stand on [Pandorical](https://fatlard1993.github.io/pandorical/). Every one of these is a link.
 
 <p align="center">
 <a href="https://github.com/fatlard1993/conductive-copper"><img src="mods/conductive-copper.png" width="48" alt="Conductive Copper" title="Conductive Copper"></a>
@@ -144,6 +144,7 @@ Ships you build and sail, villages that grow, a dragon to raise, all made to be 
 <a href="https://github.com/fatlard1993/amethyst-door"><img src="mods/amethyst-door.png" width="48" alt="Amethyst Door" title="Amethyst Door"></a>
 <a href="https://github.com/fatlard1993/shulker-browser"><img src="mods/shulker-browser.png" width="48" alt="Shulker Browser" title="Shulker Browser"></a>
 <a href="https://github.com/fatlard1993/spawner-shards"><img src="mods/spawner-shards.png" width="48" alt="Spawner Shards" title="Spawner Shards"></a>
+<a href="https://github.com/fatlard1993/polymorph-potion"><img src="mods/polymorph-potion.png" width="48" alt="Polymorph Potion" title="Polymorph Potion"></a>
 <a href="https://github.com/fatlard1993/kragle"><img src="mods/kragle.png" width="48" alt="Kragle" title="Kragle"></a>
 <a href="https://github.com/fatlard1993/disenchanting-lectern"><img src="mods/disenchanting-lectern.png" width="48" alt="Disenchanting Lectern" title="Disenchanting Lectern"></a>
 <a href="https://github.com/fatlard1993/wild-dragons"><img src="mods/wild-dragons.png" width="48" alt="Wild Dragons" title="Wild Dragons"></a>

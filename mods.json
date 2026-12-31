@@ -324,6 +324,10 @@
 		"name": "Player Trade"
 	},
 	{
+		"repo": "polymorph-potion",
+		"name": "Polymorph Potion"
+	},
+	{
 		"repo": "poopsmith",
 		"name": "Poopsmith"
 	},
