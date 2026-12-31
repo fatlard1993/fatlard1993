@@ -13,7 +13,7 @@
 <a href="https://fatlard1993.github.io/pain-map/"><img src="img/pain-map.webp" width="414" alt="pain-map: Map what hurts, weigh what would help, and see what to do first. For a house, a job or a budget." title="Map what hurts, weigh what would help, and see what to do first. For a house, a job or a budget."></a>
 <a href="https://github.com/fatlard1993/budget-visualizer"><img src="img/budget-visualizer.webp" width="414" alt="budget-visualizer: A household's money, years of it in one place, and where a plan leads. Made for my own, shared as it is." title="A household's money, years of it in one place, and where a plan leads. Made for my own, shared as it is."></a>
 <a href="https://github.com/fatlard1993/game-night"><img src="img/game-night.webp" width="414" alt="game-night: A library of games, from cards to consoles, that answers &quot;what should we play tonight?&quot;" title="A library of games, from cards to consoles, that answers &quot;what should we play tonight?&quot;"></a>
-<a href="https://github.com/fatlard1993/web-game-mother-hub"><img src="img/web-game-mother-hub.webp" width="414" alt="mother hub: One page for the house's web games: what's running, who's playing, and a switch for each." title="One page for the house's web games: what's running, who's playing, and a switch for each."></a>
+<a href="https://fatlard1993.github.io/web-game-mother-hub/"><img src="img/web-game-mother-hub.webp" width="414" alt="mother hub: One page for the house's web games: what's running, who's playing, and a switch for each." title="One page for the house's web games: what's running, who's playing, and a switch for each."></a>
 <a href="https://fatlard1993.github.io/vanilla-bean-components/"><img src="img/vanilla-bean-components.webp" width="414" alt="vanilla-bean-components: Reactive UI in plain JavaScript, from buttons to a router. What every app here is built from." title="Reactive UI in plain JavaScript, from buttons to a router. What every app here is built from."></a>
 <a href="https://fatlard1993.github.io/web-game-framework/"><img src="img/web-game-framework.webp" width="414" alt="web-game-framework: What the games below are built on: join from the phone in your hand, watch on the TV." title="What the games below are built on: join from the phone in your hand, watch on the TV."></a>
 </p>
@@ -31,7 +31,7 @@
 
 ### The parts
 
-- [vanilla-bean-components](https://fatlard1993.github.io/vanilla-bean-components/): reactive UI in plain JavaScript, from buttons to a router, on [hypertether](https://github.com/fatlard1993/hypertether) for data and [oxject](https://github.com/fatlard1993/oxject) for state. 12 of the docs sites are built by it too
+- [vanilla-bean-components](https://fatlard1993.github.io/vanilla-bean-components/): reactive UI in plain JavaScript, from buttons to a router, on [hypertether](https://github.com/fatlard1993/hypertether) for data and [oxject](https://github.com/fatlard1993/oxject) for state. 13 of the docs sites are built by it too
 - [lldtdd](https://fatlard1993.github.io/lldtdd/): design documents that run, so the code is checked against what they say
 - [argi](https://github.com/fatlard1993/argi): command line arguments, every one declared before it's parsed
 - [log](https://github.com/fatlard1993/log): console logging with tags, levels and nothing else
