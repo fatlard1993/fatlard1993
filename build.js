@@ -102,7 +102,7 @@ const APPS = [
 		name: 'mother hub',
 		color: '#8f7cf0',
 		icon: 'client/favicon.svg',
-		shot: '/fatlard1993/shots/mother-hub.png',
+		shot: 'img/home.png',
 		says: "One page for the house's web games: what's running, who's playing, and a switch for each.",
 	},
 	{
